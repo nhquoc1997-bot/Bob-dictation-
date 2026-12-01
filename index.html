@@ -71,7 +71,8 @@ h1{font-size:clamp(28px,6vw,40px)}h2{font-size:20px}
 /* practice */
 .prog{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden;max-width:260px}
 .prog i{display:block;height:100%;background:var(--red);transition:width .3s}
-.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:6px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 12px 4px 6px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--tim);font-weight:500;font-size:15px;flex:none}
+.meta{align-items:center;display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:6px}
 .vi{font-size:clamp(23px,5.4vw,34px);line-height:1.28;font-weight:500;margin:6px 0 14px;text-wrap:balance}
 .hint{font-family:'Patrick Hand',cursive;font-size:22px;color:var(--soft);letter-spacing:.06em;margin:-4px 0 8px;word-spacing:.3em}
 .answer{width:100%;border:0;border-bottom:2px dashed var(--grid2);background:transparent;font-family:'Patrick Hand',cursive;font-size:clamp(24px,5.6vw,30px);line-height:1.3;color:var(--tim);padding:6px 2px;resize:none;min-height:56px;outline:none}
@@ -151,12 +152,22 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
    <div class="row" style="justify-content:space-between">
     <div><div class="small muted" id="goal-lbl">Mục tiêu mỗi ngày</div>
      <div class="seg" role="group" aria-labelledby="goal-lbl" id="goal"><button data-g="10">10 câu</button><button data-g="20">20 câu</button><button data-g="30">30 câu</button></div></div>
-    <div class="row"><button class="btn hide" id="weak">Ôn câu sai</button><button class="btn main" id="start" style="min-width:180px">Bắt đầu học</button></div>
+    <div class="row"><button class="btn hide" id="weak">Ôn câu sai</button><button class="btn main hide" id="resume" style="min-width:180px"></button><button class="btn main" id="start" style="min-width:180px">Bắt đầu học</button></div>
    </div>
    <p class="small muted" id="plan" style="margin:8px 0 0"></p>
    <div style="margin-top:14px"><div class="small muted" id="mode-lbl">Cách trả lời</div>
     <div class="seg" role="group" aria-labelledby="mode-lbl" id="mode"><button data-m="type">Gõ phím</button><button data-m="speak">Nói (shadowing)</button></div>
     <p class="small muted" style="margin:6px 0 0" id="mode-note"></p></div>
+  </section>
+  <section class="card2" id="save-card">
+   <h2>Tiến độ của bạn</h2>
+   <p class="small muted" id="save-info" style="margin:6px 0 0"></p>
+   <details style="margin-top:10px"><summary class="small" style="cursor:pointer;min-height:32px">Chuyển tiến độ sang máy khác</summary>
+    <p class="small muted">Trên máy cũ: bấm <b>Sao chép mã</b> rồi gửi mã cho chính bạn (Zalo, Messenger…). Trên máy mới: dán mã vào ô dưới rồi bấm <b>Nhập mã</b>.</p>
+    <div class="row"><button class="btn" id="copy-code">Sao chép mã</button></div>
+    <textarea id="code-in" rows="3" style="width:100%;margin-top:10px;border:2px solid var(--line);border-radius:12px;padding:8px;font-size:16px;background:var(--paper)" placeholder="Dán mã sao lưu ở đây" aria-label="Mã sao lưu"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="load-code">Nhập mã</button><span class="small" id="code-msg" aria-live="polite"></span></div>
+   </details>
   </section>
   <section class="card2">
    <h2>Cách học</h2>
@@ -174,7 +185,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
 
  <!-- PRACTICE -->
  <main id="practice" class="hide">
-  <div class="meta"><span id="p-count"></span><div class="prog" aria-hidden="true"><i id="p-bar"></i></div><span id="p-topic"></span></div>
+  <div class="meta"><button class="back" data-back aria-label="Quay lại trang chính"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Quay lại</button><span id="p-count"></span><div class="prog" aria-hidden="true"><i id="p-bar"></i></div><span id="p-topic"></span></div>
   <section class="sheet">
    <div class="vi" id="vi" lang="vi"></div>
    <div class="hint hide" id="hint" lang="en"></div>
@@ -204,6 +215,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
 
  <!-- SUMMARY -->
  <main id="summary" class="hide">
+  <div class="meta"><button class="back" data-back aria-label="Quay lại trang chính"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Quay lại</button></div>
   <section class="sheet">
    <p class="hello">Xong bài hôm nay!</p>
    <div class="row" style="align-items:flex-end;gap:16px"><div class="big" id="s-stars"></div><div><h1 id="s-title"></h1><p class="muted" id="s-sub" style="margin:4px 0 0"></p></div></div>
@@ -222,8 +234,12 @@ const IV=[1,1,3,7,14,30];
 const KEY='bobdict:v1';
 let D=[],byId={},S;
 const blank=()=>({name:'',level:'A1',goal:20,mode:'type',cards:{},days:{}});
-try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=blank()}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function load(k){try{const v=localStorage.getItem(k);if(!v)return null;const o=JSON.parse(v);return o&&typeof o==='object'?o:null}catch(e){return null}}
+S=Object.assign(blank(),load(KEY)||load(KEY+':bak')||{});
+let saveErr=false;
+const save=()=>{try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);localStorage.setItem(KEY+':bak',j);saveErr=false}catch(e){saveErr=true}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.toLocaleDateString('en-CA')};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -309,6 +325,8 @@ function grade(x,st){
  S.cards[x.id]=c;const t=day();S.days[t]=(S.days[t]||0)+1;save();
 }
 function weakList(){return D.filter(x=>S.cards[x.id]&&S.cards[x.id].last<2).slice(0,20)}
+function saveInfo(){const n=Object.keys(S.cards).length,m=Object.values(S.cards).filter(c=>c.b>=4).length;$('save-info').textContent=saveErr?'Trình duyệt đang chặn lưu dữ liệu (có thể do chế độ ẩn danh). Hãy mở trang ở chế độ thường để giữ tiến độ.':n?`Đã lưu tự động trên máy này: ${n} câu đã học, ${m} câu đã thuộc. Tiến độ được lưu ngay sau mỗi câu, kể cả khi bạn thoát giữa chừng.`:'Tiến độ sẽ được lưu tự động trên máy này sau mỗi câu bạn làm.'}
+const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t)));
 function streak(){let s=0,o=S.days[day()]?0:-1;while(S.days[day(o)]){s++;o--}return s}
 
 /* ---------- header + home ---------- */
@@ -326,16 +344,26 @@ function home(){
  $('mode-note').textContent=S.mode==='speak'?(SR?'Bấm Shadowing: máy đọc câu mẫu, rồi tự bật micro để bạn đọc lại. Máy tự chép và chấm.':'Trình duyệt này chưa nghe được giọng nói. Hãy mở trang bằng Chrome hoặc Safari.'):'Gõ câu tiếng Anh bằng bàn phím. Bạn vẫn có thể bấm Nói bất cứ lúc nào.';
  document.querySelectorAll('#goal button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.goal));
  const s=stats(S.level),r=Math.min(s.due,S.goal),f=Math.min(s.fresh,S.goal-r);
+ saveInfo();const os=openSess();$('resume').classList.toggle('hide',!os);if(os)$('resume').textContent=`Học tiếp: câu ${os.qi+1}/${os.ids.length}`;$('start').classList.toggle('main',!os);$('start').textContent=os?'Bắt đầu bài mới':'Bắt đầu học';
  const wk=weakList();$('weak').classList.toggle('hide',!wk.length);$('weak').textContent=`Ôn ${wk.length} câu sai`;
  $('plan').textContent=r+f?`Lần này: ${r?`ôn ${r} câu`:''}${r&&f?' và ':''}${f?`${f} câu mới`:''} ở cấp ${LV[S.level][1].split(',')[0]}.`:`Bạn đã học hết cấp ${LV[S.level][1].split(',')[0]}. Bấm bắt đầu để luyện lại những câu khó nhất.`;
 }
 $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;S.level=b.dataset.l;save();home()});
+$('copy-code').addEventListener('click',()=>{const code='BD1.'+b64e(JSON.stringify(S));$('code-in').value=code;navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>{$('code-msg').textContent='Đã sao chép mã.'},()=>{$('code-in').select();$('code-msg').textContent='Hãy bôi đen mã trong ô rồi sao chép.'})});
+$('load-code').addEventListener('click',()=>{const v=$('code-in').value.trim();try{if(!v.startsWith('BD1.'))throw 0;const o=JSON.parse(b64d(v.slice(4)));if(!o||typeof o.cards!=='object')throw 0;
+ for(const[k,c]of Object.entries(o.cards)){const m=S.cards[k];if(!m||(c.n||0)>(m.n||0))S.cards[k]=c}
+ for(const[d,n]of Object.entries(o.days||{}))S.days[d]=Math.max(S.days[d]||0,n);
+ if(!S.name&&o.name)S.name=o.name;save();$('code-in').value='';home();$('code-msg').textContent='Đã nhập tiến độ.'}catch(e){$('code-msg').textContent='Mã không đúng. Hãy sao chép lại toàn bộ mã.'}});
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;save();home()});
 $('goal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.goal=+b.dataset.g;save();home()});
 $('save-name').addEventListener('click',()=>{const v=$('name').value.trim();if(!v){$('name').focus();return}S.name=v;save();home()});
 $('name').addEventListener('keydown',e=>{if(e.key==='Enter')$('save-name').click()});
 $('home-btn').addEventListener('click',()=>{stopAudio();home()});
 function show(id){for(const k of['home','practice','summary'])$(k).classList.toggle('hide',k!==id);window.scrollTo(0,0)}
+function goHome(){stopAudio();stopMic();cur=null;save();if(history.state&&history.state.v){history.back()}else home()}
+addEventListener('popstate',e=>{if(!(e.state&&e.state.v)){stopAudio();stopMic();cur=null;save();home()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-back]'))goHome()});
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 
 /* ---------- practice ---------- */
 let Q=[],qi=0,cur=null,res=[],audio=null,speeds=[1,.8,.65],sp=0;
@@ -357,7 +385,10 @@ function playChunk(k){
  const end=c.e+.05;clearInterval(seg._t);seg._t=setInterval(()=>{if(seg.currentTime>=end||seg.paused){seg.pause();clearInterval(seg._t);mark(-1)}},40);mark(k);
 }
 function mark(k){document.querySelectorAll('#chunks button').forEach((b,i)=>b.classList.toggle('on',i===k))}
-function start(n,list){Q=list||buildSession(n);qi=0;res=[];if(!Q.length){home();return}show('practice');next()}
+function begin(){if(history.state&&history.state.v)history.replaceState({v:'hoc'},'','#hoc');else history.pushState({v:'hoc'},'','#hoc');show('practice');next()}
+function start(n,list){Q=list||buildSession(n);qi=0;res=[];if(!Q.length){home();return}S.sess={day:day(),ids:Q.map(x=>x.id),qi:0,res:[]};save();begin()}
+function resume(){const ss=S.sess;Q=ss.ids.map(id=>byId[id]).filter(Boolean);qi=ss.qi;res=ss.res.filter(r=>byId[r.id]).map(r=>({x:byId[r.id],st:r.st}));begin()}
+function openSess(){const ss=S.sess;return ss&&ss.day===day()&&Array.isArray(ss.ids)&&ss.qi<ss.ids.length?ss:null}
 function next(){
  if(qi>=Q.length){summary();return}
  const x=Q[qi];cur={x,state:'try',listened:false,hint:0,wrong:0,plays:0};
@@ -393,7 +424,7 @@ function check(){
  play();
 }
 function finish(st){
- cur.state='done';cur.stars=st;grade(cur.x,st);res.push({x:cur.x,st});head();
+ cur.state='done';cur.stars=st;grade(cur.x,st);res.push({x:cur.x,st});if(S.sess){S.sess.qi=qi+1;S.sess.res.push({id:cur.x.id,st});save()}head();
  const a=$('ans');a.readOnly=true;
  const msg=st===3?(cur.spoken?'Xuất sắc! Tự nói đúng.':'Xuất sắc! Tự viết đúng.'):st===2?'Đúng rồi!':st===1?'Đã sửa đúng.':'Ghi nhớ câu này nhé.';
  const stars=[1,2,3].map(k=>`<span class="${k<=st?'':'off'}">★</span>`).join('');
@@ -460,6 +491,8 @@ if(e.key==='Control'&&ctrlAlone&&!$('practice').classList.contains('hide'))play(
 
 /* ---------- summary ---------- */
 function summary(){
+ if(history.state&&history.state.v)history.replaceState({v:'kq'},'','#ket-qua');
+ S.sess=null;save();
  show('summary');stopAudio();cur=null;head();
  const tot=res.reduce((a,r)=>a+r.st,0),max=res.length*3,weak=res.filter(r=>r.st<2).length;
  $('s-stars').textContent=`${tot}★`;
@@ -470,7 +503,8 @@ function summary(){
 $('s-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopAudio();audio=new Audio(`audio/${res[b.dataset.i].x.id}.mp3`);audio.play().catch(()=>{})});
 $('weak').addEventListener('click',()=>start(0,weakList()));
 $('more').addEventListener('click',()=>start(10));
-$('back').addEventListener('click',home);
+$('back').addEventListener('click',goHome);
+$('resume').addEventListener('click',()=>{if(openSess())resume();else home()});
 $('start').addEventListener('click',()=>{if(!S.name&&$('name').value.trim()){S.name=$('name').value.trim();save()}start(S.goal)});
 
 window.__cmp=compare;
