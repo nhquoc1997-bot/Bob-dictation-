@@ -48,6 +48,8 @@ h1{font-size:clamp(28px,6vw,40px)}h2{font-size:20px}
 .levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .lv{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;min-height:44px}
 .lv[aria-pressed=true]{border-color:var(--tim);box-shadow:inset 0 0 0 1px var(--tim)}
+.lv.wide{grid-column:1/-1;background:linear-gradient(90deg,color-mix(in srgb,var(--red) 7%,var(--paper)),var(--paper))}
+.lv.wide .code{color:var(--red)}
 .lv .code{font-family:'Patrick Hand',cursive;font-size:30px;line-height:1;color:var(--tim)}
 .lv .nm{font-weight:500;margin-left:6px}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 4px}
@@ -197,7 +199,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
 <script>
 {
 const $=s=>document.getElementById(s);
-const LV={A1:'Mới bắt đầu',A2:'Sơ cấp',B1:'Trung cấp',B2:'Trung cao cấp'};
+const LV={A1:['A1','Mới bắt đầu'],A2:['A2','Sơ cấp'],B1:['B1','Trung cấp'],B2:['B2','Trung cao cấp'],T7:['700+','TOEIC 700+, câu dài công sở']};
 const IV=[1,1,3,7,14,30];
 const KEY='bobdict:v1';
 let D=[],byId={},S;
@@ -210,15 +212,19 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- answer checking ---------- */
 const ONES='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
 const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const ORDS={one:'first',two:'second',three:'third',five:'fifth',eight:'eighth',nine:'ninth',twelve:'twelfth'};
+const ORD=n=>{const w=n2w(n),l=w[w.length-1];w[w.length-1]=ORDS[l]||(l.endsWith('y')?l.slice(0,-1)+'ieth':l+'th');return w};
 const n2w=n=>n<20?[ONES[n]]:n<100?(n%10?[TENS[n/10|0],ONES[n%10]]:[TENS[n/10]]):n===100?['a','hundred']:[String(n)];
 const UK={favorite:'favourite',favorites:'favourites',color:'colour',colors:'colours',practice:'practise',apologize:'apologise',realize:'realise',realized:'realised',center:'centre',traveling:'travelling',organize:'organise',okay:'ok',wifi:'wi fi',checkout:'check out',checkin:'check in',tv:'tv',cannot:'can not',gonna:'going to',wanna:'want to'};
 const NOAP={im:"i'm",dont:"don't",doesnt:"doesn't",didnt:"didn't",cant:"can't",wont:"won't",isnt:"isn't",arent:"aren't",wasnt:"wasn't",werent:"weren't",havent:"haven't",hasnt:"hasn't",hadnt:"hadn't",couldnt:"couldn't",shouldnt:"shouldn't",wouldnt:"wouldn't",lets:"let's",youre:"you're",theyre:"they're",ive:"i've",youve:"you've",weve:"we've",theyve:"they've",thats:"that's",whats:"what's",theres:"there's",ill:"i'll",youll:"you'll",itll:"it'll",oclock:"o'clock"};
 const PRON={it:1,he:1,she:1,that:1,what:1,there:1,where:1,who:1,here:1,how:1,everything:1,nothing:1};
 function expand(w){ // one written word -> list of tokens; each token = array of accepted forms
- w=w.toLowerCase().replace(/[’‘`]/g,"'").replace(/^[^a-z0-9']+|[^a-z0-9']+$/g,'');
+ {const p=w.match(/^(\d+)\s?%[.,!?;:]*$/);if(p)return[...n2w(+p[1]),'percent'].map(x=>[x])}
+ w=w.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘`]/g,"'").replace(/^[^a-z0-9']+|[^a-z0-9']+$/g,'');
  if(!w)return[];
  let m;
  if(m=w.match(/^(\d{1,2}):(\d{2})$/)){const h=+m[1],mi=+m[2];return[...n2w(h),...(mi?n2w(mi):[])].map(x=>[x])}
+ if(m=w.match(/^(\d{1,2})(st|nd|rd|th)$/))return ORD(+m[1]).map(x=>[x]);
  if(/^\d+$/.test(w))return n2w(+w).map(x=>[x]);
  w=w.replace(/^'+|'+$/g,'');
  if(NOAP[w])w=NOAP[w];
@@ -297,11 +303,11 @@ function home(){
  show('home');head();
  $('hello').textContent=S.name?`Chào ${S.name}!`:'Chào bạn!';
  $('name-box').classList.toggle('hide',!!S.name);
- $('levels').innerHTML=Object.keys(LV).map(l=>{const s=stats(l);return`<button class="lv" data-l="${l}" aria-pressed="${S.level===l}"><span class="code">${l}</span><span class="nm">${LV[l]}</span><div class="bar"><i style="width:${s.seen/s.all*100}%"></i></div><div class="small muted">Đã học ${s.seen}/${s.all}${s.due?` · ${s.due} câu cần ôn`:''}</div></button>`}).join('');
+ $('levels').innerHTML=Object.keys(LV).map(l=>{const s=stats(l);return`<button class="lv${l==='T7'?' wide':''}" data-l="${l}" aria-pressed="${S.level===l}"><span class="code">${LV[l][0]}</span><span class="nm">${LV[l][1]}</span><div class="bar"><i style="width:${s.seen/s.all*100}%"></i></div><div class="small muted">Đã học ${s.seen}/${s.all}${s.due?` · ${s.due} câu cần ôn`:''}</div></button>`}).join('');
  document.querySelectorAll('#goal button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.goal));
  const s=stats(S.level),r=Math.min(s.due,S.goal),f=Math.min(s.fresh,S.goal-r);
  const wk=weakList();$('weak').classList.toggle('hide',!wk.length);$('weak').textContent=`Ôn ${wk.length} câu sai`;
- $('plan').textContent=r+f?`Lần này: ${r?`ôn ${r} câu`:''}${r&&f?' và ':''}${f?`${f} câu mới`:''} ở cấp ${S.level}.`:`Bạn đã học hết cấp ${S.level}. Bấm bắt đầu để luyện lại những câu khó nhất.`;
+ $('plan').textContent=r+f?`Lần này: ${r?`ôn ${r} câu`:''}${r&&f?' và ':''}${f?`${f} câu mới`:''} ở cấp ${LV[S.level][1].split(',')[0]}.`:`Bạn đã học hết cấp ${LV[S.level][1].split(',')[0]}. Bấm bắt đầu để luyện lại những câu khó nhất.`;
 }
 $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;S.level=b.dataset.l;save();home()});
 $('goal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.goal=+b.dataset.g;save();home()});
@@ -334,7 +340,7 @@ function start(n,list){Q=list||buildSession(n);qi=0;res=[];if(!Q.length){home();
 function next(){
  if(qi>=Q.length){summary();return}
  const x=Q[qi];cur={x,state:'try',listened:false,hint:0,wrong:0,plays:0};
- $('p-count').textContent=`Câu ${qi+1}/${Q.length}`;$('p-bar').style.width=`${qi/Q.length*100}%`;$('p-topic').textContent=`${x.level} · ${x.topic}`;
+ $('p-count').textContent=`Câu ${qi+1}/${Q.length}`;$('p-bar').style.width=`${qi/Q.length*100}%`;$('p-topic').textContent=`${LV[x.level][0]} · ${x.topic}`;
  $('vi').textContent=x.vi;$('hint').classList.add('hide');$('fb').innerHTML='';
  const a=$('ans');a.value='';a.readOnly=false;fit();$('kbwarn').classList.add('hide');
  $('ans-lbl').textContent='Viết câu tiếng Anh';
