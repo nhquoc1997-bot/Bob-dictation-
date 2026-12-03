@@ -50,6 +50,9 @@ h1{font-size:clamp(28px,6vw,40px)}h2{font-size:20px}
 .lv[aria-pressed=true]{border-color:var(--tim);box-shadow:inset 0 0 0 1px var(--tim)}
 .lv.wide{grid-column:1/-1;background:linear-gradient(90deg,color-mix(in srgb,var(--red) 7%,var(--paper)),var(--paper))}
 .lv.wide .code{color:var(--red)}
+.lvhead{grid-column:1/-1;margin:8px 0 0;font-weight:600;font-size:16px}
+.lv.spec{border-style:solid;background:linear-gradient(160deg,color-mix(in srgb,var(--tim) 9%,var(--paper)),var(--paper))}
+.lv.spec .code{font-size:26px}
 .lv .code{font-family:'Patrick Hand',cursive;font-size:30px;line-height:1;color:var(--tim)}
 .lv .nm{font-weight:500;margin-left:6px}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 4px}
@@ -241,7 +244,8 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
 <script>
 {
 const $=s=>document.getElementById(s);
-const LV={A1:['A1','Mới bắt đầu'],A2:['A2','Sơ cấp'],B1:['B1','Trung cấp'],B2:['B2','Trung cao cấp'],T7:['700+','TOEIC 700+, câu dài công sở']};
+const LV={A1:['A1','Mới bắt đầu'],A2:['A2','Sơ cấp'],B1:['B1','Trung cấp'],B2:['B2','Trung cao cấp'],T7:['700+','TOEIC 700+, câu dài công sở'],LT:['Lễ tân','Tình huống lễ tân khách sạn'],PV:['Phục vụ','Tình huống phục vụ nhà hàng']};
+const SPEC={LT:1,PV:1};
 const IV=[1,1,3,7,14,30];
 const KEY='bobdict:v1';
 let D=[],byId={},S;
@@ -260,8 +264,8 @@ const ONES='zero one two three four five six seven eight nine ten eleven twelve 
 const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
 const ORDS={one:'first',two:'second',three:'third',five:'fifth',eight:'eighth',nine:'ninth',twelve:'twelfth'};
 const ORD=n=>{const w=n2w(n),l=w[w.length-1];w[w.length-1]=ORDS[l]||(l.endsWith('y')?l.slice(0,-1)+'ieth':l+'th');return w};
-const n2w=n=>n<20?[ONES[n]]:n<100?(n%10?[TENS[n/10|0],ONES[n%10]]:[TENS[n/10]]):n===100?['a','hundred']:[String(n)];
-const UK={favorite:'favourite',favorites:'favourites',color:'colour',colors:'colours',practice:'practise',apologize:'apologise',realize:'realise',realized:'realised',center:'centre',traveling:'travelling',organize:'organise',okay:'ok',wifi:'wi fi',checkout:'check out',checkin:'check in',tv:'tv',cannot:'can not',gonna:'going to',wanna:'want to'};
+const n2w=n=>n<20?[ONES[n]]:n<100?(n%10?[TENS[n/10|0],ONES[n%10]]:[TENS[n/10]]):n<1000?[ONES[n/100|0],'hundred',...(n%100?['and',...n2w(n%100)]:[])]:n<10000&&n%1000===0?[...n2w(n/1000|0),'thousand']:[String(n)];
+const UK={favorite:'favourite',favorites:'favourites',color:'colour',colors:'colours',practice:'practise',apologize:'apologise',realize:'realise',realized:'realised',center:'centre',traveling:'travelling',organize:'organise',okay:'ok',wifi:'wi fi',minibar:'mini bar',keycard:'key card',highchair:'high chair',seafood:'sea food',checkout:'check out',checkin:'check in',tv:'tv',cannot:'can not',gonna:'going to',wanna:'want to'};
 const NOAP={im:"i'm",dont:"don't",doesnt:"doesn't",didnt:"didn't",cant:"can't",wont:"won't",isnt:"isn't",arent:"aren't",wasnt:"wasn't",werent:"weren't",havent:"haven't",hasnt:"hasn't",hadnt:"hadn't",couldnt:"couldn't",shouldnt:"shouldn't",wouldnt:"wouldn't",lets:"let's",youre:"you're",theyre:"they're",ive:"i've",youve:"you've",weve:"we've",theyve:"they've",thats:"that's",whats:"what's",theres:"there's",ill:"i'll",youll:"you'll",itll:"it'll",oclock:"o'clock"};
 const PRON={it:1,he:1,she:1,that:1,what:1,there:1,where:1,who:1,here:1,how:1,everything:1,nothing:1};
 function expand(w){ // one written word -> list of tokens; each token = array of accepted forms
@@ -368,7 +372,7 @@ function home(){
  if(showForm&&!$('name').value)$('name').value=S.name||'';
  $('acct-line').classList.toggle('hide',showForm);
  $('acct-line').innerHTML=S.acct?`Đã đăng nhập: <b>${esc(S.acct.name)}</b>${S.acct.cls?` · lớp ${esc(S.acct.cls)}`:''}. <button class="linkbtn" type="button" id="logout">Đăng xuất</button>`:`Đang học không đăng nhập, tiến độ chỉ lưu trên máy này. <button class="linkbtn" type="button" id="login-again">Đăng nhập để lưu lên mạng</button>`;
- $('levels').innerHTML=Object.keys(LV).map(l=>{const s=stats(l);return`<button class="lv${l==='T7'?' wide':''}" data-l="${l}" aria-pressed="${S.level===l}"><span class="code">${LV[l][0]}</span><span class="nm">${LV[l][1]}</span><div class="bar"><i style="width:${s.seen/s.all*100}%"></i></div><div class="small muted">Đã học ${s.seen}/${s.all}${s.due?` · ${s.due} câu cần ôn`:''}</div></button>`}).join('');
+ $('levels').innerHTML=Object.keys(LV).map(l=>{const s=stats(l);return`${l==='LT'?'<p class="lvhead">Chuyên ngành nhà hàng – khách sạn</p>':''}<button class="lv${l==='T7'?' wide':''}${SPEC[l]?' spec':''}" data-l="${l}" aria-pressed="${S.level===l}"><span class="code">${LV[l][0]}</span><span class="nm">${LV[l][1]}</span><div class="bar"><i style="width:${s.seen/s.all*100}%"></i></div><div class="small muted">Đã học ${s.seen}/${s.all}${s.due?` · ${s.due} câu cần ôn`:''}</div></button>`}).join('');
  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
  $('mode-note').textContent=S.mode==='speak'?(SR?'Bấm Shadowing: máy đọc câu mẫu, rồi tự bật micro để bạn đọc lại. Máy tự chép và chấm.':'Trình duyệt này chưa nghe được giọng nói. Hãy mở trang bằng Chrome hoặc Safari.'):'Gõ câu tiếng Anh bằng bàn phím. Bạn vẫn có thể bấm Nói bất cứ lúc nào.';
  document.querySelectorAll('#goal button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.goal));
@@ -548,6 +552,7 @@ $('start').addEventListener('click',()=>{if(!S.name&&$('name').value.trim()){S.n
 
 window.__cmp=compare;
 head();
+{const c=(new URLSearchParams(location.search).get('cap')||'').toLowerCase(),m={'le-tan':'LT','letan':'LT','phuc-vu':'PV','phucvu':'PV','toeic':'T7',a1:'A1',a2:'A2',b1:'B1',b2:'B2'}[c];if(m){S.level=m;save()}}
 fetch('sentences.json').then(r=>r.json()).then(j=>{D=j;for(const x of D)byId[x.id]=x;home();if(S.acct)syncNow().then(()=>{if(!$('home').classList.contains('hide'))home()})}).catch(()=>{$('plan').textContent='Không tải được danh sách câu. Hãy tải lại trang.'});
 }
 </script>

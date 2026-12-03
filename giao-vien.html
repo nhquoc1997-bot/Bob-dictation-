@@ -49,12 +49,12 @@ tr.st[aria-expanded=true] td{background:color-mix(in srgb,var(--tim) 8%,transpar
 .cls{display:inline-block;font-size:12px;border:1.5px solid var(--line);border-radius:999px;padding:0 8px;color:var(--soft);white-space:nowrap}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--line);vertical-align:middle}
 .dot.on{background:var(--ok)}.dot.warn{background:var(--red)}
-.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;min-width:150px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;min-width:170px}
 .bar{height:8px;border-radius:9px;background:var(--grid);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--tim)}
 .detail td{background:color-mix(in srgb,var(--tim) 4%,var(--paper));padding:16px 12px}
 .dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-.lvrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.lvrow{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0;font-size:14px}
 .lvrow .code{font-family:'Patrick Hand',cursive;font-size:22px;color:var(--tim)}
 .lvrow .bar{height:10px}.lvrow .bar i.m{background:var(--ok)}
 .lvrow .bar{position:relative}.lvrow .bar i{position:absolute;left:0;top:0;bottom:0}
@@ -113,10 +113,10 @@ ul.sl .v{font-size:13px;color:var(--soft)}
      <button class="btn" id="reload">Tải lại</button>
     </div>
    </div>
-   <p class="small muted" style="margin:8px 0 0">Bấm vào một học viên để xem chi tiết. Thanh nhỏ là tiến độ 5 cấp: A1, A2, B1, B2, TOEIC 700+.</p>
+   <p class="small muted" style="margin:8px 0 0">Bấm vào một học viên để xem chi tiết. Thanh nhỏ là tiến độ 7 phần: A1, A2, B1, B2, TOEIC 700+, Lễ tân, Phục vụ.</p>
    <div style="overflow-x:auto;margin-top:6px">
     <table class="stack" id="tbl">
-     <thead><tr><th>Học viên</th><th>Lần học gần nhất</th><th class="num">Hôm nay</th><th class="num">Đã học</th><th class="num">Từ đã chép</th><th class="num">Sao TB</th><th>5 cấp độ</th></tr></thead>
+     <thead><tr><th>Học viên</th><th>Lần học gần nhất</th><th class="num">Hôm nay</th><th class="num">Đã học</th><th class="num">Từ đã chép</th><th class="num">Sao TB</th><th>Tiến độ 7 phần</th></tr></thead>
      <tbody id="rows"></tbody>
     </table>
    </div>
@@ -128,7 +128,7 @@ ul.sl .v{font-size:13px;color:var(--soft)}
 {
 const $=s=>document.getElementById(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LV=[['A1','A1'],['A2','A2'],['B1','B1'],['B2','B2'],['T7','700+']];
+const LV=[['A1','A1'],['A2','A2'],['B1','B1'],['B2','B2'],['T7','700+'],['LT','Lễ tân'],['PV','Phục vụ']];
 const MODE={type:'Gõ phím',speak:'Nói (shadowing)'};
 let D=[],byId={},total={},ST=[],open=null,pass='';
 try{pass=sessionStorage.getItem('bd-pass')||''}catch(e){}
@@ -176,7 +176,7 @@ function render(){
  $('rows').innerHTML=L.map(s=>{const t=s._,idle=Date.now()-t.last;const dot=t.today?'on':idle>3*864e5?'warn':'';
   return`<tr class="st" data-id="${esc(s.id)}" tabindex="0" aria-expanded="${open===s.id}"><td class="c-name"><span class="nm">${esc(s.name)}</span> ${s.cls?`<span class="cls">${esc(s.cls)}</span>`:''}<div class="tag">Đang học ${esc(lvName(t.curLv))} · ${MODE[s.mode]||'Gõ phím'}${t.streak?` · chuỗi ${t.streak} ngày`:''}</div></td>
   <td data-l="Gần nhất"><span class="dot ${dot}"></span>${ago(t.last)}</td><td class="num" data-l="Hôm nay">${t.today} câu</td><td class="num" data-l="Đã học">${t.seen} câu</td><td class="num" data-l="Từ đã chép">${fmt(t.words)}</td><td class="num" data-l="Sao TB">${t.avg.toFixed(1)}★</td>
-  <td class="c-bars"><div class="bars" title="A1 · A2 · B1 · B2 · 700+">${LV.map(([l])=>`<div class="bar"><i style="width:${t.per[l].all?t.per[l].seen/t.per[l].all*100:0}%"></i></div>`).join('')}</div></td></tr>${open===s.id?detail(s):''}`}).join('');
+  <td class="c-bars"><div class="bars" title="A1 · A2 · B1 · B2 · 700+ · Lễ tân · Phục vụ">${LV.map(([l])=>`<div class="bar"><i style="width:${t.per[l].all?t.per[l].seen/t.per[l].all*100:0}%"></i></div>`).join('')}</div></td></tr>${open===s.id?detail(s):''}`}).join('');
 }
 function detail(s){const t=s._,c=s.cards||{};
  const dl=[];for(let o=-13;o<=0;o++)dl.push([dayStr(o),t.days[dayStr(o)]||0]);const mx=Math.max(1,...dl.map(d=>d[1]));
