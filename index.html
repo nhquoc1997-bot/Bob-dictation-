@@ -379,9 +379,9 @@ function home(){
  document.querySelectorAll('#goal button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.goal));
  const s=stats(S.level),f=Math.min(s.fresh,S.goal),r=Math.min(s.due,S.goal-f);
  $('review').classList.toggle('hide',!s.due);$('review').textContent=`Ôn ${Math.min(s.due,S.goal)} câu cũ`;
- saveInfo();const os=openSess();$('resume').classList.toggle('hide',!os);if(os)$('resume').textContent=`Học tiếp: câu ${os.qi+1}/${os.ids.length}`;$('start').classList.toggle('main',!os);$('start').textContent=os?'Bắt đầu bài mới':'Bắt đầu học';
+ saveInfo();const os=openSess();$('resume').classList.toggle('hide',!os);if(os)$('resume').textContent=`Làm tiếp bài dở (còn ${os.ids.length-os.qi} câu)`;$('start').classList.toggle('main',!os);$('start').textContent=s.fresh?(os?'Học câu mới khác':'Học câu mới'):'Luyện lại câu khó';
  const wk=weakList();$('weak').classList.toggle('hide',!wk.length);$('weak').textContent=`Ôn ${wk.length} câu sai`;
- $('plan').textContent=r+f?`Lần này: ${f?`${f} câu mới`:''}${r&&f?' và ':''}${r?`ôn ${r} câu`:''} ở cấp ${LV[S.level][1].split(',')[0]}.`:`Bạn đã học hết cấp ${LV[S.level][1].split(',')[0]}. Bấm bắt đầu để luyện lại những câu khó nhất.`;
+ $('plan').textContent=r+f?`Lần này: ${f?`${f} câu mới (từ câu số ${lvItems(S.level).findIndex(x=>!S.cards[x.id])+1})`:''}${r&&f?' và ':''}${r?`ôn ${r} câu`:''} ở cấp ${LV[S.level][1].split(',')[0]}.`:`Bạn đã học hết cấp ${LV[S.level][1].split(',')[0]}. Bấm bắt đầu để luyện lại những câu khó nhất.`;
 }
 $('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;S.level=b.dataset.l;save();home()});
 $('copy-code').addEventListener('click',()=>{const code='BD1.'+b64e(JSON.stringify(S));$('code-in').value=code;navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>{$('code-msg').textContent='Đã sao chép mã.'},()=>{$('code-in').select();$('code-msg').textContent='Hãy bôi đen mã trong ô rồi sao chép.'})});
@@ -431,13 +431,13 @@ function playChunk(k){
 }
 function mark(k){document.querySelectorAll('#chunks button').forEach((b,i)=>b.classList.toggle('on',i===k))}
 function begin(){if(history.state&&history.state.v)history.replaceState({v:'hoc'},'','#hoc');else history.pushState({v:'hoc'},'','#hoc');show('practice');next()}
-function start(n,list){Q=list||buildSession(n);qi=0;res=[];if(!Q.length){home();return}S.sess={day:day(),ids:Q.map(x=>x.id),qi:0,res:[]};save();begin()}
+function start(n,list){Q=list||buildSession(n);qi=0;res=[];if(!Q.length){home();return}S.sess={v:2,level:S.level,day:day(),ids:Q.map(x=>x.id),qi:0,res:[]};save();begin()}
 function resume(){const ss=S.sess;Q=ss.ids.map(id=>byId[id]).filter(Boolean);qi=ss.qi;res=ss.res.filter(r=>byId[r.id]).map(r=>({x:byId[r.id],st:r.st}));begin()}
-function openSess(){const ss=S.sess;return ss&&ss.day===day()&&Array.isArray(ss.ids)&&ss.qi<ss.ids.length?ss:null}
+function openSess(){const ss=S.sess;return ss&&ss.v===2&&ss.level===S.level&&ss.day===day()&&Array.isArray(ss.ids)&&ss.qi<ss.ids.length?ss:null}
 function next(){
  if(qi>=Q.length){summary();return}
  const x=Q[qi];cur={x,state:'try',listened:false,hint:0,wrong:0,plays:0};
- $('p-count').textContent=`Câu ${qi+1}/${Q.length}`;$('p-bar').style.width=`${qi/Q.length*100}%`;$('p-topic').textContent=`${LV[x.level][0]} · ${x.topic}`;
+ const it_=lvItems(x.level);$('p-count').textContent=`Câu số ${it_.indexOf(x)+1}/${it_.length} · bài ${qi+1}/${Q.length}`;$('p-bar').style.width=`${qi/Q.length*100}%`;$('p-topic').textContent=`${LV[x.level][0]} · ${x.topic}`;
  $('vi').textContent=x.vi;$('hint').classList.add('hide');$('fb').innerHTML='';
  const a=$('ans');a.value='';a.readOnly=false;fit();$('kbwarn').classList.add('hide');
   $('listen-t').textContent='Nghe';$('hint-btn').disabled=false;$('hint-btn').classList.remove('hide');$('reveal').classList.add('hide');
