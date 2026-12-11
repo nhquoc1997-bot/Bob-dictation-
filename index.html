@@ -190,7 +190,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
     <li>Đọc câu tiếng Việt và thử tự viết câu tiếng Anh.</li>
     <li>Chưa biết? Bấm <b>Nghe</b> (hoặc phím Ctrl) rồi chép lại những gì bạn nghe.</li>
     <li>Câu dài? Bấm <b>Nghe từng đoạn</b> để nghe từng cụm ngắn.</li>
-    <li>Muốn luyện nói? Chọn <b>Nói (shadowing)</b>: nghe câu mẫu, micro tự bật, bạn đọc lại và máy tự chấm.</li>
+    <li>Muốn luyện nói? Chọn <b>Nói (shadowing)</b>: nghe câu mẫu, micro tự bật, bạn đọc hết câu rồi bấm <b>Xong</b> để máy chấm.</li>
     <li>Bấm <b>Kiểm tra</b>. Từ đúng hiện màu xanh, từ sai bị gạch đỏ, từ chỉ sai chính tả gạch cam, chỗ thiếu có dấu ＿.</li>
     <li>3 sao: tự viết đúng, không cần nghe. 2 sao: nghe rồi chép đúng. 1 sao: sửa lại mới đúng.</li>
    </ol>
@@ -206,7 +206,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
    <div class="hint hide" id="hint" lang="en"></div>
    <div class="shadow hide" id="shadow">
     <button class="micbig" id="shadow-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="shadow-t">Shadowing</span></button>
-    <button class="btn" id="say-now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Đọc luôn</button>
+    <button class="btn" id="say-now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="say-t">Đọc luôn</span></button>
     <p class="small muted" id="mic-msg" aria-live="polite"></p>
    </div>
    <label for="ans" class="small muted" id="ans-lbl">Viết câu tiếng Anh</label>
@@ -375,7 +375,7 @@ function home(){
  $('acct-line').innerHTML=S.acct?`Đã đăng nhập: <b>${esc(S.acct.name)}</b>${S.acct.cls?` · lớp ${esc(S.acct.cls)}`:''}. <button class="linkbtn" type="button" id="logout">Đăng xuất</button>`:`Đang học không đăng nhập, tiến độ chỉ lưu trên máy này. <button class="linkbtn" type="button" id="login-again">Đăng nhập để lưu lên mạng</button>`;
  $('levels').innerHTML=Object.keys(LV).map(l=>{const s=stats(l);return`${l==='LT'?'<p class="lvhead">Chuyên ngành nhà hàng – khách sạn</p>':''}<button class="lv${l==='T7'?' wide':''}${SPEC[l]?' spec':''}" data-l="${l}" aria-pressed="${S.level===l}"><span class="code">${LV[l][0]}</span><span class="nm">${LV[l][1]}</span><div class="bar"><i style="width:${s.seen/s.all*100}%"></i></div><div class="small muted">Đã học ${s.seen}/${s.all}${s.due?` · ${s.due} câu cần ôn`:''}</div></button>`}).join('');
  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
- $('mode-note').textContent=S.mode==='speak'?(SR?'Bấm Shadowing: máy đọc câu mẫu, rồi tự bật micro để bạn đọc lại. Máy tự chép và chấm.':'Trình duyệt này chưa nghe được giọng nói. Hãy mở trang bằng Chrome hoặc Safari.'):'Gõ câu tiếng Anh bằng bàn phím. Bạn vẫn có thể bấm Nói bất cứ lúc nào.';
+ $('mode-note').textContent=S.mode==='speak'?(SR?'Bấm Shadowing: máy đọc câu mẫu, rồi tự bật micro. Bạn đọc hết câu rồi bấm Xong, máy mới chấm.':'Trình duyệt này chưa nghe được giọng nói. Hãy mở trang bằng Chrome hoặc Safari.'):'Gõ câu tiếng Anh bằng bàn phím. Bạn vẫn có thể bấm Nói bất cứ lúc nào.';
  document.querySelectorAll('#goal button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.goal));
  const s=stats(S.level),f=Math.min(s.fresh,S.goal),r=Math.min(s.due,S.goal-f);
  $('review').classList.toggle('hide',!s.due);$('review').textContent=`Ôn ${Math.min(s.due,S.goal)} câu cũ`;
@@ -445,7 +445,7 @@ function next(){
  const cb=$('chunk-btn'),cs=$('chunks');cb.classList.toggle('hide',!x.ch);cs.classList.add('hide');cs.innerHTML=x.ch?x.ch.map((c,i)=>`<button data-k="${i}">Đoạn ${i+1}</button>`).join(''):'';
  stopAudio();audio=new Audio(`audio/${x.id}.mp3`);audio.preload='auto';audio.dataset.id=x.id;audio.onplay=()=>$('listen').classList.add('on');audio.onended=audio.onpause=()=>$('listen').classList.remove('on');
  if(Q[qi+1]){const p=new Audio();p.preload='auto';p.src=`audio/${Q[qi+1].id}.mp3`}
- stopMic();const sp_=S.mode==='speak';$('shadow').classList.toggle('hide',!sp_);$('mic-msg').textContent='Shadowing: nghe câu mẫu, micro tự bật, bạn đọc lại. Đọc luôn: tự nói không cần nghe (được 3 sao).';
+ stopMic();const sp_=S.mode==='speak';$('shadow').classList.toggle('hide',!sp_);$('mic-msg').textContent='Shadowing: nghe câu mẫu, micro tự bật, bạn đọc hết câu rồi bấm Xong. Đọc luôn: tự nói không cần nghe (được 3 sao).';
  $('ans').placeholder=sp_?'Câu bạn nói sẽ hiện ở đây…':'Gõ câu tiếng Anh ở đây…';$('ans-lbl').textContent=sp_?'Câu bạn đọc':'Viết câu tiếng Anh';
  if(!sp_&&matchMedia('(pointer:fine)').matches)a.focus();
 }
@@ -486,28 +486,39 @@ function finish(st){
 /* ---------- speaking (shadowing) ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const INAPP=/FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\//i.test(navigator.userAgent);
-let rec=null,recBtn=null;
+let mic=null;
+const MICERR={'not-allowed':'Bạn chưa cho phép dùng micro. Hãy bấm biểu tượng ổ khoá trên thanh địa chỉ và cho phép Micro.','service-not-allowed':'Trình duyệt chặn nhận giọng nói. Hãy thử Chrome hoặc Safari.','audio-capture':'Không tìm thấy micro trên máy.','network':'Cần có mạng để nhận giọng nói. Kiểm tra kết nối rồi thử lại.'};
 function micMsg(t){$('mic-msg').textContent=t;if(S.mode!=='speak'||$('shadow').classList.contains('hide'))$('fb').innerHTML=t?`<p class="note">${esc(t)}</p>`:''}
-function stopMic(){if(rec){try{rec.abort()}catch(e){}rec=null}document.querySelectorAll('.rec').forEach(b=>b.classList.remove('rec'));$('mic-t').textContent='Nói'}
+function micUI(on){document.querySelectorAll('.rec').forEach(b=>b.classList.remove('rec'));if(on&&mic)mic.btn.classList.add('rec');$('mic-t').textContent=on&&mic&&mic.btn.id==='mic'?'Xong':'Nói';$('say-t').textContent=on&&mic&&mic.btn.id==='say-now'?'Xong, chấm điểm':'Đọc luôn'}
+function stopMic(){const m=mic;mic=null;if(m){clearTimeout(m.cap);try{m.r.abort()}catch(e){}}micUI(false)}
+function micText(m){return m.segs.map(g=>g.finals.map(a=>a[0]).join(' ')+' '+g.interim).join(' ').replace(/\s+/g,' ').trim()}
+function openSeg(m){
+ const r=new SR();m.r=r;r.lang=cur.x.accent==='UK'?'en-GB':'en-US';r.interimResults=true;r.maxAlternatives=5;r.continuous=true;
+ const g={finals:[],interim:''};m.segs.push(g);
+ r.onresult=e=>{if(mic!==m)return;g.finals=[];g.interim='';for(let i=0;i<e.results.length;i++){const res=e.results[i];if(res.isFinal)g.finals.push([...res].map(a=>a.transcript.trim()));else g.interim+=res[0].transcript}$('ans').value=micText(m);fit()};
+ r.onerror=e=>{if(mic!==m)return;if(MICERR[e.error]){m.dead=true;m.err=MICERR[e.error]}};
+ r.onend=()=>{if(mic!==m||m.r!==r)return;if(m.user||m.dead||Date.now()-m.t0>90000)return finalizeMic(m);setTimeout(()=>{if(mic===m&&!m.user)try{openSeg(m)}catch(e){finalizeMic(m)}},120)};
+ r.start();
+}
+function finishMic(){const m=mic;if(!m)return;m.user=true;try{m.r.stop()}catch(e){}clearTimeout(m.cap);m.cap=setTimeout(()=>{if(mic===m)finalizeMic(m)},1500)}
+function finalizeMic(m){
+ if(mic!==m)return;mic=null;clearTimeout(m.cap);micUI(false);
+ if(m.err&&!micText(m)){micMsg(m.err);return}
+ const alts=m.segs.flatMap(g=>g.finals.concat(g.interim.trim()?[[g.interim.trim()]]:[])).filter(a=>a.length&&a[0]);
+ if(!alts.length){micMsg('Máy chưa nghe thấy bạn nói. Bấm lại và đọc to, rõ hơn.');return}
+ // pick the recognition alternatives closest to the sentence
+ const combos=alts.reduce((acc,al)=>acc.flatMap(a=>al.slice(0,3).map(b=>(a+' '+b).trim())).slice(0,27),['']);
+ let best=null;for(const t of combos){const c=compare(cur.x.en,t),sc=c.bad.size*2+c.missing+(c.near?c.near.size:0);if(!best||sc<best.sc)best={t,sc}}
+ $('ans').value=best.t;fit();micMsg('');cur.spoken=true;check();
+}
 function startMic(btn){
  if(!cur||cur.state==='done')return;
- if(rec){try{rec.stop()}catch(e){}return}
+ if(mic){finishMic();return}
  if(!SR){micMsg(INAPP?'Trình duyệt trong Facebook/Zalo không dùng được micro. Bấm ⋯ và chọn "Mở bằng trình duyệt" (Chrome hoặc Safari).':'Trình duyệt này chưa hỗ trợ nhận giọng nói. Hãy dùng Chrome (máy tính, Android) hoặc Safari (iPhone).');return}
- stopAudio();
- const r=new SR();rec=r;recBtn=btn;r.lang=cur.x.accent==='UK'?'en-GB':'en-US';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
- let finals=[],got=false;
- btn.classList.add('rec');if(btn.id==='mic')$('mic-t').textContent='Dừng';
- micMsg('Đang nghe… hãy đọc câu tiếng Anh.');
- r.onresult=e=>{let txt='';finals=[];for(let i=0;i<e.results.length;i++){const res=e.results[i];txt+=res[0].transcript;if(res.isFinal)finals.push([...res].map(a=>a.transcript))}$('ans').value=txt.trim();fit();got=true};
- r.onerror=e=>{const m={'not-allowed':'Bạn chưa cho phép dùng micro. Hãy bấm biểu tượng ổ khoá trên thanh địa chỉ và cho phép Micro.','service-not-allowed':'Trình duyệt chặn nhận giọng nói. Hãy thử Chrome hoặc Safari.','no-speech':'Máy chưa nghe thấy bạn nói. Bấm lại và đọc to, rõ hơn.','audio-capture':'Không tìm thấy micro trên máy.','network':'Cần có mạng để nhận giọng nói. Kiểm tra kết nối rồi thử lại.'}[e.error];if(m)micMsg(m)};
- r.onend=()=>{const was=rec===r;rec=null;btn.classList.remove('rec');$('mic-t').textContent='Nói';
-  if(!was||!got)return;
-  // pick the recognition alternative closest to the sentence
-  if(finals.length){let best=null;const combos=finals.reduce((acc,alts)=>acc.flatMap(a=>alts.slice(0,3).map(b=>(a+' '+b).trim())),['']).slice(0,27);
-   for(const t of combos){const c=compare(cur.x.en,t),sc=c.bad.size*2+c.missing+(c.near?c.near.size:0);if(!best||sc<best.sc)best={t,sc}}
-   $('ans').value=best.t;fit()}
-  micMsg('');cur.spoken=true;check()};
- try{r.start()}catch(e){rec=null;btn.classList.remove('rec');micMsg('Bấm nút micro để bắt đầu đọc.')}
+ stopAudio();$('ans').value='';fit();
+ const m={btn,segs:[],t0:Date.now()};mic=m;micUI(true);
+ micMsg(`Đang nghe… đọc hết câu, rồi bấm "${btn.id==='mic'?'Xong':'Xong, chấm điểm'}". Ngừng giữa chừng cũng không sao.`);
+ try{openSeg(m)}catch(e){mic=null;micUI(false);micMsg('Bấm nút micro để bắt đầu đọc.')}
 }
 function shadow(){
  if(!cur||cur.state==='done')return;stopMic();play();
@@ -518,7 +529,7 @@ function shadow(){
 $('mic').addEventListener('click',()=>startMic($('mic')));
 $('say-now').addEventListener('click',()=>startMic($('say-now')));
 $('shadow-go').addEventListener('click',shadow);
-function act(){if(!cur)return;if(cur.state==='done'){qi++;next()}else check()}
+function act(){if(!cur)return;if(mic){finishMic();return}if(cur.state==='done'){qi++;next()}else check()}
 $('check').addEventListener('click',act);
 $('listen').addEventListener('click',play);
 $('hint-btn').addEventListener('click',showHint);
