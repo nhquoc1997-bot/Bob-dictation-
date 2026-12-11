@@ -21,7 +21,9 @@ function merge(a, b) {
   }
   const days = Object.assign({}, a.days);
   for (const [d, n] of Object.entries(b.days || {})) days[d] = Math.max(days[d] || 0, n | 0);
-  return Object.assign({}, a, b, { cards, days });
+  const time = Object.assign({}, a.time);
+  for (const [d, n] of Object.entries(b.time || {})) if (/^\d{4}-\d\d-\d\d$/.test(d)) time[d] = Math.max(time[d] || 0, Math.min(86400, n | 0));
+  return Object.assign({}, a, b, { cards, days, time });
 }
 function body(req) {
   if (req.body && typeof req.body === 'object') return req.body;

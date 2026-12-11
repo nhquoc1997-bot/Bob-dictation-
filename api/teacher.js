@@ -4,7 +4,10 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const pass = process.env.TEACHER_PASSWORD || '';
   if (!pass) return res.status(503).json({ error: 'no_password' });
-  if ((req.headers['x-pass'] || '') !== pass) { await new Promise(r => setTimeout(r, 600)); return res.status(401).json({ error: 'wrong_password' }); }
+  let nm = ''; try { nm = decodeURIComponent(req.headers['x-name'] || '') } catch (e) {}
+  const want = (process.env.TEACHER_NAME || 'Bob');
+  const cleanName = s => String(s).normalize('NFC').toLowerCase().replace(/^(thầy|thay|cô|co|teacher|mr\.?)\s+/, '').replace(/\s+/g, ' ').trim();
+  if ((req.headers['x-pass'] || '') !== pass || cleanName(nm) !== cleanName(want)) { await new Promise(r => setTimeout(r, 600)); return res.status(401).json({ error: 'wrong_password' }); }
   if (!ready()) return res.status(503).json({ error: 'not_configured' });
   try {
     if (req.method === 'POST') {

@@ -35,7 +35,7 @@ h2{font-size:19px;margin:0 0 8px;font-weight:600}
 .btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
 input,select{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-size:16px;background:var(--paper)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
 .kpi{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
 .kpi .n{font-family:'Patrick Hand',cursive;font-size:clamp(32px,6vw,44px);line-height:1;color:var(--tim)}
 .kpi .l{font-size:14px;color:var(--soft)}
@@ -75,7 +75,7 @@ ul.sl .v{font-size:13px;color:var(--soft)}
  table.stack thead{display:none}
  table.stack tr.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 4px;border-bottom:1px solid var(--grid)}
  table.stack tr.st td{border:0;padding:2px 0}
- table.stack tr.st td.num{text-align:left}
+ table.stack tr.st td.num{text-align:left;grid-column:1/-1;white-space:normal}
  table.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--soft);font-size:13px}
  table.stack td.c-name{grid-column:1/-1}
  table.stack td.c-bars{grid-column:1/-1}
@@ -93,8 +93,9 @@ ul.sl .v{font-size:13px;color:var(--soft)}
 
  <section class="card" id="login">
   <h1>Theo dõi tiến độ học viên</h1>
-  <p class="muted" style="margin:0 0 12px">Nhập mật khẩu giáo viên để xem học viên học đến đâu, cấp nào, bao nhiêu câu và câu nào hay sai.</p>
+  <p class="muted" style="margin:0 0 12px">Chỉ giáo viên xem được. Đăng nhập bằng tên giáo viên và mật khẩu để xem học viên đã tập bao nhiêu câu, tập bao lâu và tập vào những ngày nào.</p>
   <form class="row" id="login-form">
+   <input id="tname" placeholder="Tên giáo viên" autocomplete="username" aria-label="Tên giáo viên" style="flex:1;max-width:220px">
    <input type="password" id="pass" placeholder="Mật khẩu giáo viên" autocomplete="current-password" aria-label="Mật khẩu giáo viên" style="flex:1;max-width:320px">
    <button class="btn main" type="submit">Xem tiến độ</button>
   </form>
@@ -109,19 +110,19 @@ ul.sl .v{font-size:13px;color:var(--soft)}
     <div class="row">
      <input id="q" type="search" placeholder="Tìm tên" aria-label="Tìm tên học viên" style="width:160px">
      <select id="cls-f" aria-label="Lọc theo lớp"></select>
-     <select id="sort" aria-label="Sắp xếp"><option value="recent">Học gần đây nhất</option><option value="count">Nhiều câu nhất</option><option value="name">Tên A–Z</option><option value="idle">Lâu chưa học</option></select>
+     <select id="sort" aria-label="Sắp xếp"><option value="recent">Học gần đây nhất</option><option value="time">Tập nhiều giờ nhất (7 ngày)</option><option value="count">Nhiều câu nhất</option><option value="name">Tên A–Z</option><option value="idle">Lâu chưa học</option></select>
      <button class="btn" id="reload">Tải lại</button>
     </div>
    </div>
    <p class="small muted" style="margin:8px 0 0">Bấm vào một học viên để xem chi tiết. Thanh nhỏ là tiến độ 7 phần: A1, A2, B1, B2, TOEIC 700+, Lễ tân, Phục vụ.</p>
    <div style="overflow-x:auto;margin-top:6px">
     <table class="stack" id="tbl">
-     <thead><tr><th>Học viên</th><th>Lần học gần nhất</th><th class="num">Hôm nay</th><th class="num">Đã học</th><th class="num">Từ đã chép</th><th class="num">Sao TB</th><th>Tiến độ 7 phần</th></tr></thead>
+     <thead><tr><th>Học viên</th><th>Lần học gần nhất</th><th class="num">Hôm nay</th><th class="num">7 ngày qua</th><th class="num">Tổng thời gian tập</th><th class="num">Đã học</th><th>Tiến độ 7 phần</th></tr></thead>
      <tbody id="rows"></tbody>
     </table>
    </div>
   </section>
-  <p class="small muted" style="margin-top:14px">Học viên được tính khi đăng nhập bằng họ tên + mã PIN trên trang học. Dữ liệu cập nhật vài giây sau mỗi câu.</p>
+  <p class="small muted" style="margin-top:14px">Học viên được tính khi đăng nhập bằng họ tên + mã PIN trên trang học. Dữ liệu cập nhật vài giây sau mỗi câu. Học viên tập không đăng nhập thì giáo viên không thấy được.</p>
  </main>
 </div>
 <script>
@@ -130,8 +131,9 @@ const $=s=>document.getElementById(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LV=[['A1','A1'],['A2','A2'],['B1','B1'],['B2','B2'],['T7','700+'],['LT','Lễ tân'],['PV','Phục vụ']];
 const MODE={type:'Gõ phím',speak:'Nói (shadowing)'};
-let D=[],byId={},total={},ST=[],open=null,pass='';
-try{pass=sessionStorage.getItem('bd-pass')||''}catch(e){}
+let D=[],byId={},total={},ST=[],open=null,pass='',tname='';
+try{pass=sessionStorage.getItem('bd-pass')||'';tname=sessionStorage.getItem('bd-name')||''}catch(e){}
+const H=()=>({'x-pass':pass,'x-name':encodeURIComponent(tname)});
 const tz='Asia/Ho_Chi_Minh';
 const dayStr=(o=0)=>{const d=new Date(Date.now()+o*864e5);return d.toLocaleDateString('en-CA',{timeZone:tz})};
 const wc=s=>s.split(/\s+/).filter(Boolean).length;
@@ -143,24 +145,27 @@ function stat(s){
  let words=0,stars=0,spoken=0,lastT=0;const vocab=new Set();
  for(const id of ids){const c=cards[id],x=byId[id];per[x.level].seen++;if(c.b>=4)per[x.level].good++;words+=wc(x.en)*(c.n||1);for(const w of wordsOf(x.en))vocab.add(w);stars+=c.last||0;if(c.sp)spoken+=c.sp;if(c.t>lastT)lastT=c.t}
  const days=s.days||{};let streak=0,o=days[dayStr()]?0:-1;while(days[dayStr(o)]){streak++;o--}
+ const tm=s.time||{},secs=d=>tm[d]||0;const tTotal=Object.values(tm).reduce((a,n)=>a+(n||0),0);let t7=0,d7=0;for(let o=-6;o<=0;o++){const d=dayStr(o);t7+=secs(d);if(secs(d)>=60||days[d])d7++}
+ const actDays=new Set([...Object.keys(tm).filter(d=>tm[d]>=60),...Object.keys(days).filter(d=>days[d])]).size;
  const reps=ids.reduce((a,id)=>a+(cards[id].n||1),0);
  const weak=ids.filter(id=>cards[id].last<2).sort((a,b)=>(cards[b].w||0)-(cards[a].w||0));
  const recent=ids.filter(id=>cards[id].t).sort((a,b)=>cards[b].t-cards[a].t).slice(0,12);
  const curLv=s.level&&per[s.level]?s.level:(LV.map(l=>l[0]).filter(l=>per[l].seen).pop()||'A1');
- return{per,seen:ids.length,good:ids.filter(id=>cards[id].b>=4).length,reps,words,vocab:vocab.size,avg:ids.length?stars/ids.length:0,spoken,last:lastT>1.5e12?lastT:(s.updated||0),today:days[dayStr()]||0,streak,weak,recent,curLv,days}
+ return{per,seen:ids.length,good:ids.filter(id=>cards[id].b>=4).length,reps,words,vocab:vocab.size,avg:ids.length?stars/ids.length:0,spoken,last:lastT>1.5e12?lastT:(s.updated||0),today:days[dayStr()]||0,tToday:secs(dayStr()),t7,d7,tTotal,actDays,hasTime:Object.keys(tm).length>0,tm,streak,weak,recent,curLv,days}
 }
 const fmt=n=>n.toLocaleString('vi-VN');
+const dur=sec=>{const m=Math.round(sec/60);if(sec>0&&m<1)return'dưới 1 phút';if(m<60)return m+' phút';const h=Math.floor(m/60),r=m%60;return h+' giờ'+(r?' '+r+' phút':'')};
 const lvName=l=>(LV.find(x=>x[0]===l)||[l,l])[1];
 async function load(){
  $('login-msg').textContent='';
  try{
-  const [r,sj]=await Promise.all([fetch('/api/teacher',{headers:{'x-pass':pass}}),D.length?null:fetch('/sentences.json').then(r=>r.json())]);
+  const [r,sj]=await Promise.all([fetch('/api/teacher',{headers:H()}),D.length?null:fetch('/sentences.json').then(r=>r.json())]);
   if(sj){D=sj;for(const x of D){byId[x.id]=x;total[x.level]=(total[x.level]||0)+1}}
-  if(r.status===401){$('login').classList.remove('hide');$('app').classList.add('hide');$('login-msg').textContent=pass?'Sai mật khẩu.':'';return}
+  if(r.status===401){$('login').classList.remove('hide');$('app').classList.add('hide');$('login-msg').textContent=pass?'Sai tên giáo viên hoặc mật khẩu.':'';return}
   if(r.status===503){const j=await r.json().catch(()=>({}));$('login').classList.remove('hide');$('login-msg').textContent=j.error==='no_password'?'Trang giáo viên chưa có mật khẩu (TEACHER_PASSWORD).':'Chưa nối cơ sở dữ liệu Upstash cho dự án bob-dictation trên Vercel.';return}
   if(!r.ok)throw 0;
   const j=await r.json();ST=j.students.map(s=>Object.assign(s,{_:stat(s)}));
-  try{sessionStorage.setItem('bd-pass',pass)}catch(e){}
+  try{sessionStorage.setItem('bd-pass',pass);sessionStorage.setItem('bd-name',tname)}catch(e){}
   $('login').classList.add('hide');$('app').classList.remove('hide');filters();render();
  }catch(e){$('login').classList.remove('hide');$('login-msg').textContent='Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.'}
 }
@@ -169,23 +174,25 @@ function filters(){const cs=[...new Set(ST.map(s=>s.cls||''))].sort();const cur=
 function render(){
  const q=$('q').value.trim().toLowerCase(),cf=$('cls-f').value||'*',so=$('sort').value;
  let L=ST.filter(s=>(cf==='*'||(s.cls||'')===cf)&&(!q||s.name.toLowerCase().includes(q)));
- const by={recent:(a,b)=>b._.last-a._.last,count:(a,b)=>b._.seen-a._.seen,name:(a,b)=>a.name.localeCompare(b.name,'vi'),idle:(a,b)=>a._.last-b._.last}[so];L.sort(by);
+ const by={recent:(a,b)=>b._.last-a._.last,count:(a,b)=>b._.seen-a._.seen,time:(a,b)=>b._.t7-a._.t7,name:(a,b)=>a.name.localeCompare(b.name,'vi'),idle:(a,b)=>a._.last-b._.last}[so];L.sort(by);
  const act=L.filter(s=>s._.today>0).length,wk=L.filter(s=>Date.now()-s._.last<7*864e5).length;
- $('kpis').innerHTML=[[L.length,'học viên'],[act,'học hôm nay'],[wk,'học trong 7 ngày'],[fmt(L.reduce((a,s)=>a+s._.seen,0)),'câu đã học (tổng)']].map(([n,l])=>`<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+ $('kpis').innerHTML=[[L.length,'học viên'],[act,'học hôm nay'],[wk,'học trong 7 ngày'],[dur(L.reduce((a,s)=>a+s._.t7,0)),'cả lớp tập 7 ngày qua'],[fmt(L.reduce((a,s)=>a+s._.seen,0)),'câu đã học (tổng)']].map(([n,l])=>`<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
  if(!L.length){$('rows').innerHTML=`<tr><td colspan="7" class="empty">${ST.length?'Không có học viên khớp bộ lọc.':'Chưa có học viên nào đăng nhập. Gửi link bob-dictation.vercel.app và nhắc học viên nhập họ tên, mã lớp và mã PIN.'}</td></tr>`;return}
  $('rows').innerHTML=L.map(s=>{const t=s._,idle=Date.now()-t.last;const dot=t.today?'on':idle>3*864e5?'warn':'';
   return`<tr class="st" data-id="${esc(s.id)}" tabindex="0" aria-expanded="${open===s.id}"><td class="c-name"><span class="nm">${esc(s.name)}</span> ${s.cls?`<span class="cls">${esc(s.cls)}</span>`:''}<div class="tag">Đang học ${esc(lvName(t.curLv))} · ${MODE[s.mode]||'Gõ phím'}${t.streak?` · chuỗi ${t.streak} ngày`:''}</div></td>
-  <td data-l="Gần nhất"><span class="dot ${dot}"></span>${ago(t.last)}</td><td class="num" data-l="Hôm nay">${t.today} câu</td><td class="num" data-l="Đã học">${t.seen} câu</td><td class="num" data-l="Từ đã chép">${fmt(t.words)}</td><td class="num" data-l="Sao TB">${t.avg.toFixed(1)}★</td>
+  <td data-l="Gần nhất"><span class="dot ${dot}"></span>${ago(t.last)}</td><td class="num" data-l="Hôm nay">${t.today} câu · ${dur(t.tToday)}</td><td class="num" data-l="7 ngày qua">${dur(t.t7)} · ${t.d7}/7 ngày</td><td class="num" data-l="Tổng thời gian"><b>${t.hasTime?dur(t.tTotal):'chưa có'}</b></td><td class="num" data-l="Đã học">${t.seen} câu · ${fmt(t.reps)} lượt</td>
   <td class="c-bars"><div class="bars" title="A1 · A2 · B1 · B2 · 700+ · Lễ tân · Phục vụ">${LV.map(([l])=>`<div class="bar"><i style="width:${t.per[l].all?t.per[l].seen/t.per[l].all*100:0}%"></i></div>`).join('')}</div></td></tr>${open===s.id?detail(s):''}`}).join('');
 }
 function detail(s){const t=s._,c=s.cards||{};
- const dl=[];for(let o=-13;o<=0;o++)dl.push([dayStr(o),t.days[dayStr(o)]||0]);const mx=Math.max(1,...dl.map(d=>d[1]));
+ const dl=[];for(let o=-13;o<=0;o++){const d=dayStr(o);dl.push([d,t.days[d]||0,Math.round((t.tm[d]||0)/60)])}const mx=Math.max(1,...dl.map(d=>t.hasTime?d[2]:d[1]));
  const line=id=>{const x=byId[id],k=c[id];return`<li><div class="e" lang="en">${esc(x.en)}</div><div class="v">${esc(x.vi)}</div><div class="tag">${esc(lvName(x.level))} · ${esc(x.topic)} · lần cuối <span class="stars">${'★'.repeat(k.last||0)||'0★'}</span>${k.w?` · sai ${k.w} lần`:''}${k.sp?' · đã nói':''}</div></li>`};
  return`<tr class="detail"><td colspan="7"><div class="dgrid">
  <div><h2>Tiến độ theo cấp</h2>${LV.map(([l,n])=>{const p=t.per[l];return`<div class="lvrow"><span class="code">${n}</span><div class="bar" aria-label="${p.seen} đã học, ${p.good} đã thuộc"><i style="width:${p.all?p.seen/p.all*100:0}%"></i><i class="m" style="width:${p.all?p.good/p.all*100:0}%"></i></div><span class="small num" style="white-space:nowrap">${p.seen}/${p.all} · thuộc ${p.good}</span></div>`}).join('')}
  <p class="small muted" style="margin:6px 0 0">Tím: đã học · xanh: đã thuộc (đúng nhiều lần liên tiếp).</p>
- <h2 style="margin-top:16px">14 ngày gần đây</h2><div class="days">${dl.map(([d,n])=>`<span class="${n?'':'z'}" style="height:${n?Math.max(8,n/mx*100):4}%" title="${d}: ${n} câu"></span>`).join('')}</div><div class="dlab"><span>${dl[0][0].slice(5).split('-').reverse().join('/')}</span><span>hôm nay</span></div>
- <p class="small" style="margin:12px 0 0">Tổng: <b>${t.seen}</b> câu khác nhau, <b>${fmt(t.reps)}</b> lượt làm, <b>${fmt(t.words)}</b> từ đã chép/nói, <b>${fmt(t.vocab)}</b> từ vựng khác nhau. Trả lời bằng giọng nói: ${t.spoken} lần.</p>
+ <h2 style="margin-top:16px">14 ngày gần đây ${t.hasTime?'(số phút tập mỗi ngày)':'(số câu mỗi ngày)'}</h2><div class="days">${dl.map(([d,n,m])=>{const v=t.hasTime?m:n;return`<span class="${v?'':'z'}" style="height:${v?Math.max(8,v/mx*100):4}%" title="${d.split('-').reverse().join('/')}: ${n} câu, ${m} phút"></span>`}).join('')}</div><div class="dlab"><span>${dl[0][0].slice(5).split('-').reverse().join('/')}</span><span>hôm nay</span></div>
+ <p class="small" style="margin:12px 0 0">Thời gian tập: tổng <b>${t.hasTime?dur(t.tTotal):'chưa có số liệu'}</b>, hôm nay <b>${dur(t.tToday)}</b>, 7 ngày qua <b>${dur(t.t7)}</b> trong ${t.d7} ngày. Đã tập ${t.actDays} ngày khác nhau.</p>
+ <p class="small muted" style="margin:4px 0 0">Chỉ tính lúc học viên đang mở bài và có gõ, bấm, nghe hoặc nói trong 1 phút gần nhất. Để máy treo không được tính. Số liệu thời gian bắt đầu ghi từ 11/12/2026.</p>
+ <p class="small" style="margin:8px 0 0">Tổng: <b>${t.seen}</b> câu khác nhau, <b>${fmt(t.reps)}</b> lượt làm, <b>${fmt(t.words)}</b> từ đã chép/nói, <b>${fmt(t.vocab)}</b> từ vựng khác nhau. Trả lời bằng giọng nói: ${t.spoken} lần.</p>
  <div class="row" style="margin-top:12px"><button class="btn danger" data-del="${esc(s.id)}">Xoá học viên này</button></div></div>
  <div><h2>Câu cần ôn (${t.weak.length})</h2>${t.weak.length?`<ul class="sl">${t.weak.slice(0,10).map(line).join('')}</ul>`:'<p class="small muted">Chưa có câu nào làm sai lần gần nhất.</p>'}
  <h2 style="margin-top:16px">Học gần đây</h2>${t.recent.length?`<ul class="sl">${t.recent.slice(0,8).map(line).join('')}</ul>`:'<p class="small muted">Chưa có.</p>'}</div>
@@ -193,13 +200,13 @@ function detail(s){const t=s._,c=s.cards||{};
 $('rows').addEventListener('click',async e=>{
  const del=e.target.closest('[data-del]');
  if(del){const s=ST.find(x=>x.id===del.dataset.del);if(!s)return;if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent=`Bấm lần nữa để xoá ${s.name}`;return}
-  const r=await fetch('/api/teacher',{method:'POST',headers:{'x-pass':pass,'Content-Type':'application/json'},body:JSON.stringify({del:s.id})});if(r.ok){ST=ST.filter(x=>x!==s);open=null;filters();render()}return}
+  const r=await fetch('/api/teacher',{method:'POST',headers:{...H(),'Content-Type':'application/json'},body:JSON.stringify({del:s.id})});if(r.ok){ST=ST.filter(x=>x!==s);open=null;filters();render()}return}
  if(e.target.closest('tr.detail'))return;
  const tr=e.target.closest('tr.st');if(!tr)return;open=open===tr.dataset.id?null:tr.dataset.id;render()});
 $('rows').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.st')){e.target.click()}});
 for(const id of['q','cls-f','sort'])$(id).addEventListener('input',render);
 $('reload').addEventListener('click',load);
-$('login-form').addEventListener('submit',e=>{e.preventDefault();pass=$('pass').value;load()});
+$('login-form').addEventListener('submit',e=>{e.preventDefault();pass=$('pass').value;tname=$('tname').value.trim();load()});
 if(pass)load();
 }
 </script>

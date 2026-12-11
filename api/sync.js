@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   const name = norm(b.name).slice(0, 40), pin = String(b.pin || '').trim(), cls = norm(b.cls).toUpperCase().slice(0, 20);
   if (!name || !/^\d{4,6}$/.test(pin)) return res.status(400).json({ error: 'name_pin' });
   const d = b.data && typeof b.data === 'object' ? b.data : {};
-  const inc = { cards: d.cards || {}, days: d.days || {} };
+  const inc = { cards: d.cards || {}, days: d.days || {}, time: d.time || {} };
   for (const k of ['level', 'goal', 'mode']) if (d[k] !== undefined) inc[k] = d[k];
   try {
     const id = idOf(name, pin), key = 'bd:u:' + id;
@@ -19,7 +19,7 @@ module.exports = async (req, res) => {
     const s = JSON.stringify(m);
     if (s.length > 900000) return res.status(413).json({ error: 'too_big' });
     await pipe([['SET', key, s], ['SADD', 'bd:ids', id]]);
-    res.status(200).json({ ok: true, isNew: !old, data: { cards: m.cards, days: m.days, cls: m.cls, level: m.level, goal: m.goal, mode: m.mode } });
+    res.status(200).json({ ok: true, isNew: !old, data: { cards: m.cards, days: m.days, time: m.time, cls: m.cls, level: m.level, goal: m.goal, mode: m.mode } });
   } catch (e) {
     res.status(500).json({ error: 'server', detail: String(e.message || e).slice(0, 200) });
   }
