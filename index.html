@@ -53,6 +53,8 @@ h1{font-size:clamp(28px,6vw,40px)}h2{font-size:20px}
 .lvhead{grid-column:1/-1;margin:8px 0 0;font-weight:600;font-size:16px}
 .lv.spec{border-style:solid;background:linear-gradient(160deg,color-mix(in srgb,var(--tim) 9%,var(--paper)),var(--paper))}
 .lv.spec .code{font-size:26px}
+.lv .go{margin-top:6px;font-weight:600;font-size:14px;color:var(--red)}
+.lv:active{transform:scale(.98)}
 .lv .code{font-family:'Patrick Hand',cursive;font-size:30px;line-height:1;color:var(--tim)}
 .lv .nm{font-weight:500;margin-left:6px}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 4px}
@@ -163,7 +165,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
     <p class="small muted" id="acct-msg" style="margin:8px 0 0" aria-live="polite">Nhớ Họ tên và mã PIN: lần sau ở máy khác, nhập đúng như vậy để học tiếp.</p>
    </form>
    <p class="small muted hide" id="acct-line" style="margin:2px 0 0"></p>
-   <h2 style="margin-top:14px">Chọn cấp độ</h2>
+   <h2 style="margin-top:14px">Chọn cấp độ</h2><p class="small muted" style="margin:2px 0 0">Chạm vào một cấp là vào học ngay.</p>
    <div class="levels" id="levels"></div>
    <div class="row" style="justify-content:space-between">
     <div><div class="small muted" id="goal-lbl">Mục tiêu mỗi ngày</div>
@@ -376,7 +378,7 @@ function home(){
  if(showForm&&!$('name').value)$('name').value=S.name||'';
  $('acct-line').classList.toggle('hide',showForm);
  $('acct-line').innerHTML=S.acct?`Đã đăng nhập: <b>${esc(S.acct.name)}</b>${S.acct.cls?` · lớp ${esc(S.acct.cls)}`:''}. <button class="linkbtn" type="button" id="logout">Đăng xuất</button>`:`Đang học không đăng nhập, tiến độ chỉ lưu trên máy này. <button class="linkbtn" type="button" id="login-again">Đăng nhập để lưu lên mạng</button>`;
- $('levels').innerHTML=Object.keys(LV).map(l=>{const s=stats(l);return`${l==='LT'?'<p class="lvhead">Chuyên ngành nhà hàng – khách sạn</p>':''}<button class="lv${l==='T7'?' wide':''}${SPEC[l]?' spec':''}" data-l="${l}" aria-pressed="${S.level===l}"><span class="code">${LV[l][0]}</span><span class="nm">${LV[l][1]}</span><div class="bar"><i style="width:${s.seen/s.all*100}%"></i></div><div class="small muted">Đã học ${s.seen}/${s.all}${s.due?` · ${s.due} câu cần ôn`:''}</div></button>`}).join('');
+ $('levels').innerHTML=Object.keys(LV).map(l=>{const s=stats(l);return`${l==='LT'?'<p class="lvhead">Chuyên ngành nhà hàng – khách sạn</p>':''}<button class="lv${l==='T7'?' wide':''}${SPEC[l]?' spec':''}" data-l="${l}" aria-pressed="${S.level===l}"><span class="code">${LV[l][0]}</span><span class="nm">${LV[l][1]}</span><div class="bar"><i style="width:${s.seen/s.all*100}%"></i></div><div class="small muted">Đã học ${s.seen}/${s.all}${s.due?` · ${s.due} câu cần ôn`:''}</div><div class="go">${lvAction(l).t} ▶</div></button>`}).join('');
  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
  $('mode-note').textContent=S.mode==='speak'?(SR?'Bấm Shadowing: máy đọc câu mẫu, rồi tự bật micro. Bạn đọc hết câu rồi bấm Xong, máy mới chấm.':'Trình duyệt này chưa nghe được giọng nói. Hãy mở trang bằng Chrome hoặc Safari.'):'Gõ câu tiếng Anh bằng bàn phím. Bạn vẫn có thể bấm Nói bất cứ lúc nào.';
  document.querySelectorAll('#goal button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.goal));
@@ -386,7 +388,14 @@ function home(){
  const wk=weakList();$('weak').classList.toggle('hide',!wk.length);$('weak').textContent=`Ôn ${wk.length} câu sai`;
  $('plan').textContent=r+f?`Lần này: ${f?`${f} câu mới (từ câu số ${lvItems(S.level).findIndex(x=>!S.cards[x.id])+1})`:''}${r&&f?' và ':''}${r?`ôn ${r} câu`:''} ở cấp ${LV[S.level][1].split(',')[0]}.`:`Bạn đã học hết cấp ${LV[S.level][1].split(',')[0]}. Bấm bắt đầu để luyện lại những câu khó nhất.`;
 }
-$('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;S.level=b.dataset.l;save();home()});
+function lvAction(l){const it=lvItems(l),os=S.sess&&S.sess.v===2&&S.sess.level===l&&S.sess.day===day()&&S.sess.qi<(S.sess.ids||[]).length?S.sess:null;
+ if(os)return{k:'resume',t:`Học tiếp (còn ${os.ids.length-os.qi} câu)`};
+ const f=it.findIndex(x=>!S.cards[x.id]);if(f>=0)return{k:'new',t:`Học từ câu ${f+1}`};
+ const d=it.filter(x=>S.cards[x.id].due<=day()).length;if(d)return{k:'rev',t:`Ôn ${Math.min(d,S.goal)} câu`};
+ return{k:'hard',t:'Luyện câu khó'}}
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;S.level=b.dataset.l;
+ if(!S.name&&$('name').value.trim())S.name=$('name').value.trim();save();
+ const a=lvAction(S.level);if(a.k==='resume')resume();else if(a.k==='rev')start(0,dueList().slice(0,S.goal));else start(S.goal)});
 $('copy-code').addEventListener('click',()=>{const code='BD1.'+b64e(JSON.stringify(S));$('code-in').value=code;navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>{$('code-msg').textContent='Đã sao chép mã.'},()=>{$('code-in').select();$('code-msg').textContent='Hãy bôi đen mã trong ô rồi sao chép.'})});
 $('load-code').addEventListener('click',()=>{const v=$('code-in').value.trim();try{if(!v.startsWith('BD1.'))throw 0;const o=JSON.parse(b64d(v.slice(4)));if(!o||typeof o.cards!=='object')throw 0;
  for(const[k,c]of Object.entries(o.cards)){const m=S.cards[k];if(!m||(c.n||0)>(m.n||0))S.cards[k]=c}
