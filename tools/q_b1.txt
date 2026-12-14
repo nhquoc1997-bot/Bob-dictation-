@@ -1,0 +1,100 @@
+b1-001|Q|How long have you lived here?|Bạn sống ở đây bao lâu rồi?
+b1-002|Q|Will you call me tonight?|Tối nay bạn gọi cho tôi chứ?
+b1-003|Q|Did you play any instruments when you were young?|Hồi trẻ bạn có chơi nhạc cụ nào không?
+b1-004|T|Let's think outside the box on this project.|Hãy nghĩ khác đi một chút cho dự án này.
+b1-005|A|No, not at all. Go ahead.|Không sao đâu, bạn cứ mở đi.
+b1-006|Q|Will you come to the party on Saturday?|Thứ Bảy bạn có đến bữa tiệc không?
+b1-007|T|Hi, I was just thinking about you!|Chào, tôi vừa nghĩ đến bạn đấy!
+b1-008|Q|Are you excited about our meeting next week?|Bạn có háo hức cho buổi gặp tuần sau không?
+b1-009|Q|Did anything interesting happen today?|Hôm nay có chuyện gì thú vị không?
+b1-010|A|Sure, I'll send you a message later.|Được, lát nữa tôi nhắn cho bạn.
+b1-011|Q|What do you do at the hotel?|Bạn làm gì ở khách sạn?
+b1-012|Q|When do we need to finish this report?|Khi nào chúng ta phải làm xong báo cáo này?
+b1-013|Q|Are you coming to the meeting tomorrow?|Mai bạn có đến cuộc họp không?
+b1-014|Q|Are you free for a meeting on Wednesday?|Thứ Tư bạn có rảnh để họp không?
+b1-015|Q|Why is she sitting in a different office now?|Sao bây giờ cô ấy ngồi phòng khác?
+b1-016|Q|Have you found a new job yet?|Bạn đã tìm được việc mới chưa?
+b1-017|Q|How do you feel about working at night?|Bạn thấy làm ca đêm thế nào?
+b1-018|A|Of course. I'll send it this afternoon.|Dĩ nhiên. Chiều nay tôi sẽ gửi.
+b1-019|A|No problem. Thank you.|Không sao. Cảm ơn bạn.
+b1-020|A|Yes, please. That would be lovely.|Vâng, như vậy thì tuyệt quá.
+b1-021|T|The shower in my room isn't working.|Vòi sen trong phòng tôi không hoạt động.
+b1-022|Q|When will my room be ready?|Khi nào phòng của tôi sẵn sàng?
+b1-023|A|No, that's all. Thank you very much.|Không, vậy là đủ rồi. Cảm ơn bạn nhiều.
+b1-024|Q|What does the steak come with?|Món bít tết ăn kèm với gì?
+b1-025|Q|Can we leave our luggage here after check-out?|Trả phòng rồi chúng tôi gửi hành lý ở đây được không?
+b1-026|T|I'm allergic to peanuts.|Tôi bị dị ứng đậu phộng.
+b1-027|Q|What do you think about learning English online?|Bạn nghĩ sao về việc học tiếng Anh trực tuyến?
+b1-028|T|I think we should start the meeting earlier.|Tôi nghĩ chúng ta nên bắt đầu cuộc họp sớm hơn.
+b1-029|T|I think we should cancel the trip.|Tôi nghĩ chúng ta nên hủy chuyến đi.
+b1-030|Q|How was your dinner at the new restaurant?|Bữa tối ở nhà hàng mới thế nào?
+b1-031|Q|How is your new morning routine going?|Thói quen buổi sáng mới của bạn thế nào rồi?
+b1-032|Q|Is the new job difficult?|Công việc mới có khó không?
+b1-033|Q|What do you hate most?|Bạn ghét nhất điều gì?
+b1-034|Q|How was your holiday in Japan?|Kỳ nghỉ ở Nhật của bạn thế nào?
+b1-035|Q|Have you made any plans to get fit?|Bạn đã có kế hoạch rèn luyện sức khoẻ chưa?
+b1-036|T|My cough isn't getting any better.|Cơn ho của tôi không đỡ chút nào.
+b1-037|Q|Are you on a diet?|Bạn đang ăn kiêng à?
+b1-038|Q|How did you hurt your back?|Sao bạn bị đau lưng vậy?
+b1-039|Q|What's the most important thing for good health?|Điều gì quan trọng nhất cho sức khoẻ?
+b1-040|Q|How are you feeling today?|Hôm nay bạn thấy thế nào?
+b1-041|Q|Why were you so late?|Sao các bạn đến muộn vậy?
+b1-042|Q|What are your plans for next year?|Năm sau bạn có kế hoạch gì?
+b1-043|Q|What will you do if it rains?|Nếu trời mưa thì các bạn sẽ làm gì?
+b1-044|Q|Are you ready for the trip?|Bạn chuẩn bị xong cho chuyến đi chưa?
+b1-045|Q|Why were you so late?|Sao các bạn đến muộn vậy?
+b1-046|Q|Do you have any advice for my trip to Hue?|Bạn có lời khuyên nào cho chuyến đi Huế của tôi không?
+b1-047|A|Yes, I'd love to live in Australia.|Có, tôi rất muốn sống ở Úc.
+b1-048|Q|How long did it take you to get there?|Các bạn mất bao lâu để đến đó?
+b1-049|Q|Did you see the concert last night?|Tối qua các bạn có xem buổi hoà nhạc không?
+b1-050|Q|Do you want to go out tonight?|Tối nay bạn có muốn đi chơi không?
+b1-051|A|I know! It's great to see you again.|Đúng vậy! Gặp lại bạn vui quá.
+b1-052|A|Not much. Just working and studying.|Không có gì nhiều. Chỉ đi làm và đi học thôi.
+b1-053|A|Seven is perfect. Thank you.|Bảy giờ là hoàn hảo. Cảm ơn bạn.
+b1-054|A|It's Minh. Nice to meet you.|Tôi là Minh. Rất vui được gặp bạn.
+b1-055|A|Sure. What do you need?|Được. Bạn cần gì?
+b1-056|Q|Should we eat Vietnamese or Korean food?|Mình nên ăn đồ Việt hay đồ Hàn?
+b1-057|T|Would you like to join our team?|Bạn có muốn tham gia đội của chúng tôi không?
+b1-058|T|I failed my driving test.|Tôi trượt kỳ thi lái xe rồi.
+b1-059|T|I think we should take a break.|Tôi nghĩ chúng ta nên nghỉ một chút.
+b1-060|Q|How long have you worked here?|Bạn làm ở đây bao lâu rồi?
+b1-061|A|Sure, Thursday is fine for me.|Được, thứ Năm thì tôi được.
+b1-062|Q|When will you be back in the office?|Khi nào bạn quay lại văn phòng?
+b1-063|Q|When can you finish this task?|Khi nào bạn làm xong việc này?
+b1-064|Q|Why is everyone so busy this week?|Sao tuần này ai cũng bận vậy?
+b1-065|Q|What are you hoping for this year?|Năm nay bạn mong điều gì?
+b1-066|A|Sure. First, press this green button.|Được. Trước tiên, bấm nút màu xanh này.
+b1-067|Q|Do you have a table for four tonight?|Tối nay còn bàn cho bốn người không?
+b1-068|A|Yes, please. Thank you.|Vâng, cảm ơn bạn.
+b1-069|Q|Where is breakfast served?|Bữa sáng phục vụ ở đâu?
+b1-070|Q|Is room service free?|Dịch vụ phòng có miễn phí không?
+b1-071|A|Thank you. You're very kind.|Cảm ơn. Bạn thật chu đáo.
+b1-072|Q|Can I go swimming this morning?|Sáng nay tôi đi bơi được không?
+b1-073|Q|What do you think of this jacket?|Bạn thấy cái áo khoác này thế nào?
+b1-074|Q|Did you enjoy the film?|Bạn có thích bộ phim không?
+b1-075|Q|How do you feel about the project?|Bạn thấy dự án thế nào?
+b1-076|Q|Have you ever tried this dish before?|Bạn đã từng ăn món này chưa?
+b1-077|Q|How was the opening party?|Bữa tiệc khai trương thế nào?
+b1-078|Q|Do you like watching football?|Bạn có thích xem bóng đá không?
+b1-079|A|I think we should ask the manager.|Tôi nghĩ chúng ta nên hỏi quản lý.
+b1-080|Q|What's wrong? You look angry.|Sao vậy? Trông bạn bực mình.
+b1-081|Q|How do you keep fit?|Bạn giữ dáng bằng cách nào?
+b1-082|Q|Do you still drink soft drinks?|Bạn còn uống nước ngọt không?
+b1-083|Q|What did the doctor say?|Bác sĩ nói gì?
+b1-084|Q|How have you been feeling recently?|Dạo này bạn thấy thế nào?
+b1-085|Q|Why do you cook at home so often?|Sao bạn hay nấu ăn ở nhà vậy?
+b1-086|Q|What's your worst habit?|Thói quen tệ nhất của bạn là gì?
+b1-087|Q|Where are you going for the holiday?|Kỳ nghỉ này bạn đi đâu?
+b1-088|A|Yes, I booked it last week.|Rồi, tôi đặt tuần trước.
+b1-089|A|Don't worry, it's in my bag.|Đừng lo, nó ở trong túi tôi rồi.
+b1-090|Q|How was the hotel?|Khách sạn thế nào?
+b1-091|Q|How was your flight?|Chuyến bay của bạn thế nào?
+b1-092|Q|Why do we have to leave so early?|Sao chúng ta phải đi sớm vậy?
+b1-093|Q|Which country would you like to visit?|Bạn muốn đến thăm nước nào?
+b1-094|Q|Where are you going to stay in Hanoi?|Ở Hà Nội các bạn sẽ ở đâu?
+b1-095|Q|When is the best time to travel?|Đi du lịch lúc nào là tốt nhất?
+b1-096|Q|Why are you saving money?|Sao bạn để dành tiền vậy?
+b1-097|Q|How was the weather on your trip?|Thời tiết trong chuyến đi thế nào?
+b1-098|A|Sure, there's a great noodle shop around the corner.|Được, góc đường có một quán phở rất ngon.
+b1-099|T|Should we take a taxi or the bus?|Mình đi taxi hay xe buýt?
+b1-100|Q|Why are you in such a hurry?|Sao bạn vội thế?

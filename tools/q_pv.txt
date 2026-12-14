@@ -1,0 +1,100 @@
+pv-001|A|Good evening. Thank you.|Chào buổi tối. Cảm ơn bạn.
+pv-002|A|Yes, a table for two under the name Hoa.|Có, bàn hai người tên Hoa.
+pv-003|T|We'd like a table for four, please.|Cho chúng tôi một bàn bốn người.
+pv-004|A|Outside, please. It's a lovely evening.|Ngồi ngoài nhé. Tối nay trời đẹp.
+pv-005|Q|Do you have a table for two now?|Bây giờ còn bàn cho hai người không?
+pv-006|A|Great, thank you.|Tuyệt, cảm ơn bạn.
+pv-007|A|Thank you. We need a few minutes.|Cảm ơn. Chúng tôi cần vài phút.
+pv-008|A|Yes, please. That would be great.|Vâng, như vậy thì tốt quá.
+pv-009|A|Yes, two iced teas, please.|Vâng, cho hai trà đá.
+pv-010|A|Still water, please.|Cho tôi nước suối không ga.
+pv-011|Q|What drinks do you have?|Ở đây có những đồ uống gì?
+pv-012|A|No ice, thank you.|Không đá, cảm ơn bạn.
+pv-013|Q|What fruit juices do you have?|Ở đây có những loại nước ép nào?
+pv-014|Q|When is happy hour?|Giờ khuyến mãi là khi nào?
+pv-015|A|We need a few more minutes, please.|Cho chúng tôi thêm vài phút.
+pv-016|A|The spring rolls, please.|Cho tôi món chả giò.
+pv-017|A|Medium rare, please.|Tái vừa nhé.
+pv-018|Q|How would you like your steak cooked?|Bạn muốn bít tết chín thế nào?
+pv-019|A|Rice, please.|Cho tôi cơm.
+pv-020|A|Medium, please. Not too spicy.|Vừa thôi. Đừng cay quá.
+pv-021|A|Yes, that's right.|Vâng, đúng rồi.
+pv-022|T|I'll have the grilled salmon, please.|Cho tôi món cá hồi nướng.
+pv-023|Q|How long will the fried rice take?|Cơm chiên mất bao lâu?
+pv-024|Q|What's your most popular dish?|Món nào được gọi nhiều nhất?
+pv-025|Q|What would you recommend?|Bạn gợi ý món gì?
+pv-026|Q|Is this dish big enough for two?|Món này có đủ cho hai người không?
+pv-027|Q|Do you have anything light?|Có món nào nhẹ không?
+pv-028|Q|What's the special today?|Món đặc biệt hôm nay là gì?
+pv-029|A|Yes, I'm allergic to shellfish.|Có, tôi dị ứng hải sản có vỏ.
+pv-030|A|No, I'm allergic to peanuts. Can you make it without them?|Không, tôi dị ứng đậu phộng. Làm không có đậu được không?
+pv-031|Q|Do you have any vegetarian dishes?|Có món chay nào không?
+pv-032|T|I'm allergic to seafood.|Tôi dị ứng hải sản.
+pv-033|A|Of course. I'll tell the kitchen.|Dĩ nhiên. Tôi sẽ báo nhà bếp.
+pv-034|A|Thank you. It looks delicious.|Cảm ơn. Trông ngon quá.
+pv-035|A|Thank you for telling me.|Cảm ơn bạn đã nhắc.
+pv-036|A|Yes, it's delicious, thank you.|Vâng, rất ngon, cảm ơn bạn.
+pv-037|A|Yes, thank you. We've finished.|Vâng, cảm ơn. Chúng tôi ăn xong rồi.
+pv-038|A|Yes, please.|Vâng, cho tôi xem.
+pv-039|A|Yes, another beer, please.|Vâng, cho thêm một chai bia.
+pv-040|T|We've been waiting for our food for a long time.|Chúng tôi đợi món lâu lắm rồi.
+pv-041|Q|Here is your chicken curry. Enjoy!|Cà ri gà của bạn đây. Chúc ngon miệng!
+pv-042|T|Excuse me, I ordered the fish, not the chicken.|Xin lỗi, tôi gọi cá chứ không phải gà.
+pv-043|Q|Is everything all right with your meal?|Món ăn của bạn ổn chứ?
+pv-044|T|My food was cold.|Món của tôi bị nguội.
+pv-045|A|Certainly. I'll bring it right away.|Vâng ạ. Tôi mang ra ngay.
+pv-046|A|Separately, please.|Tính riêng nhé.
+pv-047|Q|Is the service charge included?|Đã gồm phí phục vụ chưa?
+pv-048|Q|How can I pay?|Tôi thanh toán bằng cách nào?
+pv-049|A|Thank you very much.|Cảm ơn bạn nhiều.
+pv-050|A|Thank you. The food was great.|Cảm ơn. Đồ ăn rất ngon.
+pv-051|A|There are five of us.|Chúng tôi có năm người.
+pv-052|A|Yes, please. That would be nice.|Vâng, như vậy thì hay quá.
+pv-053|A|Yes, thank you.|Vâng, cảm ơn bạn.
+pv-054|A|Thank you.|Cảm ơn bạn.
+pv-055|A|Yes, it's perfect.|Vâng, rất ổn.
+pv-056|A|It's under Nguyen.|Đặt dưới tên Nguyễn.
+pv-057|Q|Do you have a room for a big group?|Có phòng riêng cho nhóm đông không?
+pv-058|A|Sure, I'll try one.|Được, tôi thử một ly.
+pv-059|A|A bottle, please.|Cho một chai.
+pv-060|Q|What kind of tea do you have?|Ở đây có những loại trà gì?
+pv-061|A|Yes, please. One more.|Vâng, thêm một chai nữa.
+pv-062|Q|What's your most popular drink?|Đồ uống nào được gọi nhiều nhất?
+pv-063|A|Just milk, please.|Cho tôi sữa thôi.
+pv-064|A|Yes, I'll have the pho, please.|Vâng, cho tôi một tô phở.
+pv-065|A|No, that's all, thank you.|Không, vậy là đủ rồi, cảm ơn.
+pv-066|A|Yes, please, all together.|Vâng, mang ra cùng lúc nhé.
+pv-067|A|Two portions, please.|Cho hai phần.
+pv-068|A|A small one, please.|Cho phần nhỏ.
+pv-069|Q|What's included in the set menu?|Thực đơn trọn gói gồm những gì?
+pv-070|A|Yes, please. Thank you.|Vâng, cảm ơn bạn.
+pv-071|Q|What's a local favourite here?|Món nào được người địa phương thích nhất?
+pv-072|T|I love spicy food.|Tôi rất thích đồ cay.
+pv-073|Q|What's your best dessert?|Món tráng miệng ngon nhất là gì?
+pv-074|Q|Which wine goes well with seafood?|Rượu nào hợp với hải sản?
+pv-075|Q|Do you have a children's menu?|Có thực đơn cho trẻ em không?
+pv-076|Q|Does this dish contain gluten?|Món này có gluten không?
+pv-077|Q|Can you make this dish without meat?|Làm món này không có thịt được không?
+pv-078|Q|Is there cream in the curry?|Cà ri có kem không?
+pv-079|Q|Does this sauce have nuts in it?|Nước sốt này có hạt không?
+pv-080|A|No, it's made with chicken.|Không, món này làm bằng gà.
+pv-081|A|Thank you.|Cảm ơn bạn.
+pv-082|A|Yes, please. It's delicious.|Vâng, ngon lắm.
+pv-083|A|No, we're fine, thank you.|Không, ổn rồi, cảm ơn bạn.
+pv-084|T|Excuse me, my fork is dirty.|Xin lỗi, nĩa của tôi bị bẩn.
+pv-085|A|Yes, it was delicious.|Có, rất ngon.
+pv-086|A|Yes, please. Thank you.|Vâng, cảm ơn bạn.
+pv-087|A|Don't worry, it's okay.|Đừng lo, không sao đâu.
+pv-088|T|I'll have the crab soup, please.|Cho tôi món súp cua.
+pv-089|Q|Is everything all right with your soup?|Món súp của bạn ổn chứ?
+pv-090|T|There's a hair in my soup.|Có sợi tóc trong súp của tôi.
+pv-091|T|This is the third time my order has been wrong.|Đây là lần thứ ba món tôi gọi bị sai.
+pv-092|Q|Is everything all right?|Mọi thứ ổn chứ ạ?
+pv-093|A|Yes, please.|Vâng, mang ra giúp tôi.
+pv-094|A|Yes, please. Two bills.|Vâng, tách làm hai hoá đơn.
+pv-095|Q|Can I pay by bank transfer?|Tôi chuyển khoản được không?
+pv-096|A|Yes, please. Here's my company's details.|Vâng. Đây là thông tin công ty tôi.
+pv-097|T|Can I pay with this card?|Tôi trả bằng thẻ này được không?
+pv-098|A|Thank you. We'll definitely come back.|Cảm ơn. Chắc chắn chúng tôi sẽ quay lại.
+pv-099|A|Yes, please. That would be great.|Vâng, như vậy thì tốt quá.
+pv-100|A|Thanks for the warning.|Cảm ơn đã nhắc.

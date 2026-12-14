@@ -1,0 +1,100 @@
+lt-001|A|Hello, I'd like to book a room, please.|Xin chào, tôi muốn đặt phòng.
+lt-002|A|From the tenth to the twelfth of May.|Từ ngày mười đến ngày mười hai tháng Năm.
+lt-003|A|Two adults and one child.|Hai người lớn và một trẻ em.
+lt-004|A|A double room, please.|Cho tôi phòng giường đôi.
+lt-005|Q|How much is a room with a sea view?|Phòng hướng biển giá bao nhiêu?
+lt-006|Q|Does the price include breakfast?|Giá đã bao gồm bữa sáng chưa?
+lt-007|A|Sure. It's Nguyen Van Nam, and my number is 0905 123 456.|Được. Tôi là Nguyễn Văn Nam, số điện thoại 0905 123 456.
+lt-008|Q|Do you have a room for Saturday night?|Tối thứ Bảy còn phòng không?
+lt-009|Q|Is my booking confirmed?|Đặt phòng của tôi đã được xác nhận chưa?
+lt-010|Q|Can I cancel my booking for free?|Tôi huỷ đặt phòng miễn phí được không?
+lt-011|A|Yes, I booked under the name Smith.|Có, tôi đặt dưới tên Smith.
+lt-012|A|Of course. Here you are.|Dĩ nhiên. Đây ạ.
+lt-013|A|Sure. Can I borrow a pen?|Được. Cho tôi mượn cây bút nhé?
+lt-014|Q|How long am I staying?|Tôi ở bao lâu nhỉ?
+lt-015|Q|Do I need to pay a deposit?|Tôi có cần đặt cọc không?
+lt-016|Q|Which floor is my room on?|Phòng tôi ở tầng mấy?
+lt-017|Q|Where is the lift?|Thang máy ở đâu?
+lt-018|Q|Can I check in now?|Tôi nhận phòng bây giờ được không?
+lt-019|Q|Can I leave my bags somewhere?|Tôi gửi hành lý ở đâu được không?
+lt-020|Q|Do I have to carry my bags upstairs?|Tôi có phải tự mang hành lý lên không?
+lt-021|Q|What time is breakfast?|Bữa sáng lúc mấy giờ?
+lt-022|Q|What's the Wi-Fi password?|Mật khẩu Wi-Fi là gì?
+lt-023|Q|What time does the swimming pool open?|Hồ bơi mở cửa lúc mấy giờ?
+lt-024|Q|Is there a gym in the hotel?|Khách sạn có phòng tập không?
+lt-025|Q|How can I contact reception from my room?|Từ phòng tôi liên lạc lễ tân bằng cách nào?
+lt-026|Q|Is there an ATM near here?|Gần đây có cây ATM không?
+lt-027|T|My flight leaves at eight tomorrow morning.|Chuyến bay của tôi cất cánh lúc tám giờ sáng mai.
+lt-028|Q|Do you know a good place for seafood?|Bạn có biết chỗ nào ăn hải sản ngon không?
+lt-029|Q|Could I have some more towels, please?|Cho tôi thêm vài chiếc khăn được không?
+lt-030|T|I need to get up early tomorrow.|Mai tôi phải dậy sớm.
+lt-031|Q|How long does the laundry take?|Giặt ủi mất bao lâu?
+lt-032|Q|Could I have a room on a higher floor?|Cho tôi phòng ở tầng cao hơn được không?
+lt-033|T|My room hasn't been cleaned today.|Hôm nay phòng tôi chưa được dọn.
+lt-034|Q|Can I check out a bit later?|Tôi trả phòng muộn hơn một chút được không?
+lt-035|T|I'm afraid there's a problem with my room.|Tôi e là phòng tôi có vấn đề.
+lt-036|T|The air conditioner in my room isn't working.|Máy lạnh trong phòng tôi không hoạt động.
+lt-037|T|My room is too noisy. I can't sleep.|Phòng tôi ồn quá. Tôi không ngủ được.
+lt-038|T|I can't open my door with this card.|Tôi không mở được cửa bằng thẻ này.
+lt-039|Q|Is everything all right with your room?|Phòng của bạn ổn chứ?
+lt-040|T|The TV in my room is broken.|Ti vi trong phòng tôi bị hỏng.
+lt-041|T|We waited for two hours for our room.|Chúng tôi đã chờ phòng hai tiếng.
+lt-042|A|Yes, I'm checking out. It's room 512.|Vâng, tôi trả phòng. Phòng 512.
+lt-043|A|Yes, two bottles of water.|Có, hai chai nước.
+lt-044|Q|Could I have my bill, please?|Cho tôi xem hoá đơn được không?
+lt-045|A|By card, please.|Thanh toán bằng thẻ nhé.
+lt-046|Q|How much is it altogether?|Tổng cộng bao nhiêu?
+lt-047|Q|What do I do now?|Giờ tôi làm gì?
+lt-048|A|It was wonderful. Thank you.|Tuyệt vời lắm. Cảm ơn bạn.
+lt-049|A|Thank you. We'll definitely come back.|Cảm ơn. Chắc chắn chúng tôi sẽ quay lại.
+lt-050|A|Thank you. Goodbye!|Cảm ơn. Tạm biệt!
+lt-051|A|I'd like to stay from Friday to Sunday.|Tôi muốn ở từ thứ Sáu đến Chủ nhật.
+lt-052|Q|Do you have a room for two adults and two children?|Có phòng cho hai người lớn và hai trẻ em không?
+lt-053|A|Yes, please. My son is eight.|Vâng, con trai tôi tám tuổi.
+lt-054|A|Sure. It's T-R-A-N.|Được. T-R-A-N.
+lt-055|A|Around nine in the evening.|Khoảng chín giờ tối.
+lt-056|Q|Is there a discount for longer stays?|Ở lâu có được giảm giá không?
+lt-057|Q|Where can I find my reservation number?|Tôi tìm mã đặt phòng ở đâu?
+lt-058|T|I need to change my booking.|Tôi cần thay đổi đặt phòng.
+lt-059|A|It's under Lee. L-E-E.|Đặt dưới tên Lee. L-E-E.
+lt-060|T|Is there any chance of a better room?|Có cơ hội nào được phòng tốt hơn không?
+lt-061|Q|Do I need anything for breakfast?|Ăn sáng tôi có cần gì không?
+lt-062|A|Two, please.|Cho tôi hai thẻ.
+lt-063|Q|Is there a safe in the room?|Trong phòng có két sắt không?
+lt-064|Q|What kind of room do I have?|Phòng của tôi là loại phòng gì?
+lt-065|A|Yes, it was fine, thank you.|Vâng, suôn sẻ, cảm ơn bạn.
+lt-066|Q|Where are the lifts?|Thang máy ở đâu?
+lt-067|Q|How late is the rooftop restaurant open?|Nhà hàng trên sân thượng mở đến mấy giờ?
+lt-068|Q|How can I get to the city centre?|Tôi đi vào trung tâm thành phố bằng cách nào?
+lt-069|Q|Where is the spa?|Spa ở đâu?
+lt-070|Q|Where can I get a towel for the pool?|Tôi lấy khăn đi bơi ở đâu?
+lt-071|Q|Can I smoke in my room?|Tôi hút thuốc trong phòng được không?
+lt-072|Q|Can I bring my dog?|Tôi mang chó theo được không?
+lt-073|Q|How far is the beach?|Bãi biển cách bao xa?
+lt-074|T|It looks like it's going to rain.|Có vẻ trời sắp mưa.
+lt-075|Q|Could we have a baby cot in our room?|Cho chúng tôi một nôi em bé trong phòng được không?
+lt-076|T|We'd like to have dinner in the hotel tonight.|Tối nay chúng tôi muốn ăn tối ở khách sạn.
+lt-077|T|We'd like to see the old town tomorrow.|Mai chúng tôi muốn tham quan phố cổ.
+lt-078|Q|How much does it cost to rent a motorbike?|Thuê xe máy giá bao nhiêu?
+lt-079|Q|Could I have some more pillows?|Cho tôi thêm vài cái gối được không?
+lt-080|T|I need a taxi to the airport tomorrow.|Mai tôi cần taxi ra sân bay.
+lt-081|Q|Where can I print my boarding pass?|Tôi in thẻ lên máy bay ở đâu?
+lt-082|T|I need some medicine for my stomach.|Tôi cần ít thuốc đau bụng.
+lt-083|T|I'm really upset. This is my honeymoon.|Tôi rất buồn. Đây là tuần trăng mật của tôi.
+lt-084|T|The bathroom in my room is still dirty.|Phòng tắm trong phòng tôi vẫn còn bẩn.
+lt-085|Q|When will someone come to fix it?|Khi nào có người đến sửa?
+lt-086|T|I was charged for a drink I didn't have.|Tôi bị tính tiền một đồ uống tôi không dùng.
+lt-087|A|No problem. Thank you for your help.|Không sao. Cảm ơn bạn đã giúp.
+lt-088|Q|How can I help you?|Tôi giúp gì được cho bạn?
+lt-089|T|The people next door are very loud.|Phòng bên cạnh ồn quá.
+lt-090|A|No, everything's fine now. Thank you.|Không, giờ ổn rồi. Cảm ơn bạn.
+lt-091|A|Yes, here are our key cards.|Vâng, thẻ phòng đây ạ.
+lt-092|A|Of course. Here you are.|Dĩ nhiên. Đây ạ.
+lt-093|Q|Is there anything extra on my bill?|Hoá đơn của tôi có thêm khoản nào không?
+lt-094|A|An email copy is fine, thanks.|Gửi qua email là được, cảm ơn.
+lt-095|Q|Can I have my deposit back?|Tôi lấy lại tiền cọc được không?
+lt-096|A|Yes, please. Our flight is at six.|Vâng, chuyến bay của chúng tôi lúc sáu giờ.
+lt-097|Q|Is my taxi here yet?|Taxi của tôi đến chưa?
+lt-098|A|Of course. I'll write one tonight.|Dĩ nhiên. Tối nay tôi sẽ viết.
+lt-099|A|Yes, very much. The staff were lovely.|Có, rất thích. Nhân viên rất dễ thương.
+lt-100|A|Thank you. See you next time!|Cảm ơn. Hẹn gặp lại lần sau!

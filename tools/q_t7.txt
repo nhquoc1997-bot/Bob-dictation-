@@ -1,0 +1,100 @@
+t7-001|Q|Why hasn't Flight 728 left yet?|Sao chuyến bay 728 chưa cất cánh?
+t7-002|Q|Which door should staff use this month?|Tháng này nhân viên nên đi cửa nào?
+t7-003|Q|Why is the library closing early on Friday?|Sao thư viện đóng cửa sớm vào thứ Sáu?
+t7-004|Q|How long does the winter sale last?|Đợt giảm giá đồ mùa đông kéo dài bao lâu?
+t7-005|Q|What will happen to tomorrow's training session?|Buổi đào tạo ngày mai sẽ thế nào?
+t7-006|Q|What is the deadline for the safety course?|Hạn chót của khoá an toàn là khi nào?
+t7-007|Q|When will my order arrive?|Khi nào đơn hàng của tôi đến?
+t7-008|Q|Did I get the job?|Tôi có được nhận việc không?
+t7-009|Q|Have you sent me the new contract?|Bạn đã gửi cho tôi hợp đồng mới chưa?
+t7-010|Q|Why did it take so long to reply to my email?|Sao trả lời email của tôi lâu vậy?
+t7-011|Q|When do you need the updated figures?|Khi nào bạn cần số liệu cập nhật?
+t7-012|Q|Can you give us a discount?|Bạn có thể giảm giá cho chúng tôi không?
+t7-013|Q|How do I stop my subscription from renewing?|Làm sao để gói đăng ký không tự gia hạn?
+t7-014|Q|Who would you like to thank before we continue?|Bạn muốn cảm ơn ai trước khi tiếp tục?
+t7-015|Q|Has the board made a decision on the merger?|Hội đồng quản trị đã quyết định về việc sáp nhập chưa?
+t7-016|Q|When should we hold the quarterly review?|Chúng ta nên tổ chức buổi đánh giá quý vào khi nào?
+t7-017|Q|What would you like me to do?|Bạn muốn tôi làm gì?
+t7-018|Q|Have we agreed on the budget?|Chúng ta đã thống nhất về ngân sách chưa?
+t7-019|Q|What did the project manager say about the deadline?|Quản lý dự án nói gì về hạn chót?
+t7-020|Q|What are the requirements for the job?|Công việc này yêu cầu những gì?
+t7-021|Q|What do new employees have to do first?|Nhân viên mới phải làm gì đầu tiên?
+t7-022|Q|Who is retiring at the end of June?|Ai sẽ nghỉ hưu vào cuối tháng Sáu?
+t7-023|Q|What is the new working policy?|Chính sách làm việc mới là gì?
+t7-024|Q|When will salaries be adjusted?|Khi nào lương được điều chỉnh?
+t7-025|Q|Why are you contacting me?|Sao bạn liên hệ với tôi?
+t7-026|Q|How did the new product line sell?|Dòng sản phẩm mới bán thế nào?
+t7-027|Q|How did the company do this year?|Năm nay công ty làm ăn thế nào?
+t7-028|Q|When does the invoice have to be paid?|Hoá đơn phải thanh toán khi nào?
+t7-029|Q|What do analysts expect to happen to prices?|Các nhà phân tích dự đoán giá sẽ thế nào?
+t7-030|Q|What is the company trying to do?|Công ty đang cố gắng làm gì?
+t7-031|Q|How do I get my travel expenses back?|Làm sao để tôi được hoàn chi phí đi lại?
+t7-032|Q|Where will the conference be held?|Hội nghị sẽ tổ chức ở đâu?
+t7-033|Q|Have you arranged my trip?|Bạn đã sắp xếp chuyến đi cho tôi chưa?
+t7-034|Q|Is there another session of the workshop?|Có thêm buổi hội thảo nào khác không?
+t7-035|Q|Who will give the opening speech?|Ai sẽ phát biểu khai mạc?
+t7-036|Q|What time should guests arrive?|Khách nên đến lúc mấy giờ?
+t7-037|Q|How can I change my reservation?|Làm sao để tôi đổi đặt phòng?
+t7-038|Q|What can I do if the product arrives damaged?|Nếu sản phẩm đến bị hỏng thì tôi làm gì?
+t7-039|Q|When can I get technical support?|Khi nào tôi được hỗ trợ kỹ thuật?
+t7-040|Q|When will my order be sent?|Khi nào đơn hàng của tôi được gửi?
+t7-041|Q|How can I speak to someone?|Làm sao tôi nói chuyện được với nhân viên?
+t7-042|Q|What do I get if I complete the survey?|Làm khảo sát thì tôi được gì?
+t7-043|Q|Can you still repair my laptop?|Các bạn còn sửa máy tính cho tôi được không?
+t7-044|Q|What will the new software do?|Phần mềm mới sẽ làm được gì?
+t7-045|Q|Why did production stop?|Sao việc sản xuất bị dừng?
+t7-046|Q|Why hasn't the shipment arrived?|Sao lô hàng chưa đến?
+t7-047|Q|How will the company meet the growing demand?|Công ty sẽ đáp ứng nhu cầu tăng thế nào?
+t7-048|Q|Why did you change suppliers?|Sao các bạn đổi nhà cung cấp?
+t7-049|Q|Could we have avoided the delays?|Chúng ta có thể tránh được sự chậm trễ không?
+t7-050|Q|When will the renovation be finished?|Khi nào việc cải tạo hoàn thành?
+t7-051|Q|Why can't I open the company website?|Sao tôi không mở được trang web công ty?
+t7-052|Q|What do visitors have to do?|Khách đến thăm phải làm gì?
+t7-053|Q|Where can I park next week?|Tuần sau tôi đỗ xe ở đâu?
+t7-054|Q|When will the new branch open?|Khi nào chi nhánh mới khai trương?
+t7-055|Q|Who can board first?|Ai được lên máy bay trước?
+t7-056|Q|Do we need to leave the building when the alarm rings?|Khi chuông báo cháy kêu thì chúng ta có phải rời toà nhà không?
+t7-057|Q|Will you come to the meeting on Tuesday?|Thứ Ba bạn có đến họp không?
+t7-058|Q|What would you like to know about our catalogue?|Bạn muốn biết gì về danh mục sản phẩm của chúng tôi?
+t7-059|Q|What happened to my application?|Hồ sơ của tôi thế nào rồi?
+t7-060|Q|Is there a problem with my invoice?|Hoá đơn của tôi có vấn đề gì không?
+t7-061|Q|What did you think of our proposal?|Bạn thấy đề xuất của chúng tôi thế nào?
+t7-062|Q|Who should I contact about my account?|Tôi nên liên hệ ai về tài khoản của mình?
+t7-063|Q|Is the conference room still booked for us?|Phòng họp vẫn được đặt cho chúng tôi chứ?
+t7-064|Q|What would you like to do before the next item?|Bạn muốn làm gì trước mục tiếp theo?
+t7-065|Q|What do customers want, according to the survey?|Theo khảo sát, khách hàng muốn gì?
+t7-066|Q|When should we review the project's progress?|Khi nào chúng ta nên xem lại tiến độ dự án?
+t7-067|Q|Has the budget been approved?|Ngân sách đã được duyệt chưa?
+t7-068|Q|How will we get the minutes of the meeting?|Chúng tôi nhận biên bản cuộc họp bằng cách nào?
+t7-069|Q|When will we launch the product?|Khi nào chúng ta ra mắt sản phẩm?
+t7-070|Q|What kind of applicant are you looking for?|Các bạn tìm ứng viên như thế nào?
+t7-071|Q|When will new staff start working with customers?|Khi nào nhân viên mới bắt đầu làm việc với khách?
+t7-072|Q|When do I have to ask for leave in December?|Tôi phải xin nghỉ tháng Mười Hai trước khi nào?
+t7-073|Q|What benefits does the company offer?|Công ty có những phúc lợi gì?
+t7-074|Q|Why was Ms. Tran promoted?|Sao chị Trân được thăng chức?
+t7-075|Q|Why should we update our contact details?|Sao chúng tôi phải cập nhật thông tin liên lạc?
+t7-076|Q|How were sales of the new product?|Doanh số sản phẩm mới thế nào?
+t7-077|Q|Is there a special offer this month?|Tháng này có khuyến mãi gì không?
+t7-078|Q|Why are your prices going up?|Sao giá của các bạn tăng?
+t7-079|Q|What do I need for my expense report?|Báo cáo chi phí của tôi cần những gì?
+t7-080|Q|When will the financial results be announced?|Khi nào kết quả tài chính được công bố?
+t7-081|Q|Can I get a discount on my subscription?|Tôi có được giảm giá gói đăng ký không?
+t7-082|Q|What if the item is damaged when it arrives?|Nếu hàng đến bị hỏng thì sao?
+t7-083|Q|When can I call your representatives?|Khi nào tôi gọi được cho nhân viên của các bạn?
+t7-084|T|My order arrived three days late.|Đơn hàng của tôi đến muộn ba ngày.
+t7-085|Q|How can I track my delivery?|Làm sao để tôi theo dõi đơn giao hàng?
+t7-086|T|I'd like to speak to someone about my bill.|Tôi muốn nói chuyện với ai đó về hoá đơn.
+t7-087|Q|How can I give you feedback?|Làm sao để tôi góp ý cho các bạn?
+t7-088|Q|Where will the conference take place?|Hội nghị diễn ra ở đâu?
+t7-089|Q|Where can I find my travel plans?|Tôi xem lịch trình chuyến đi ở đâu?
+t7-090|Q|When does registration for the trade fair close?|Khi nào hết hạn đăng ký hội chợ?
+t7-091|Q|How do I get from the airport to the hotel?|Từ sân bay đến khách sạn đi thế nào?
+t7-092|Q|When will the keynote speaker give her talk?|Khi nào diễn giả chính phát biểu?
+t7-093|Q|How should we book flights for business trips?|Chúng tôi nên đặt vé máy bay đi công tác thế nào?
+t7-094|Q|Why should we save our files on Friday?|Sao chúng tôi phải lưu file vào thứ Sáu?
+t7-095|Q|Why has production stopped?|Sao việc sản xuất dừng lại?
+t7-096|Q|What kind of supplier are you looking for?|Các bạn tìm nhà cung cấp như thế nào?
+t7-097|Q|Why was the warehouse moved?|Sao kho hàng được chuyển đi?
+t7-098|Q|What should we do before we leave for the day?|Chúng tôi nên làm gì trước khi về?
+t7-099|Q|What should we do if equipment isn't working?|Nếu thiết bị không hoạt động thì chúng tôi làm gì?
+t7-100|Q|What will happen to the two departments?|Hai phòng ban sẽ ra sao?

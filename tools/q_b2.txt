@@ -1,0 +1,100 @@
+b2-001|Q|Is there anything you'd like to change about your life?|Bạn có muốn thay đổi điều gì trong cuộc sống không?
+b2-002|Q|Why didn't you leave earlier?|Sao bạn không đi sớm hơn?
+b2-003|T|I hate this rainy weather!|Tôi ghét thời tiết mưa này quá!
+b2-004|T|What you said really hurt me.|Câu bạn nói làm tôi rất buồn.
+b2-005|Q|Will you tell me when you hear the news?|Khi có tin thì bạn báo tôi nhé?
+b2-006|T|We got home at three in the morning.|Chúng tôi về đến nhà lúc ba giờ sáng.
+b2-007|Q|Why are you so nervous about the presentation?|Sao bạn lo lắng về bài thuyết trình vậy?
+b2-008|T|I'm scared I'll fail and let you down.|Tôi sợ mình sẽ thất bại và làm bạn thất vọng.
+b2-009|Q|Has your sister been to the dentist yet?|Chị bạn đi nha sĩ chưa?
+b2-010|T|Oh no, all the tickets are sold out.|Ôi không, vé bán hết rồi.
+b2-011|Q|Are you happy with your job?|Bạn có hài lòng với công việc không?
+b2-012|Q|When was the project finished?|Dự án hoàn thành khi nào?
+b2-013|T|This plan isn't working.|Kế hoạch này không hiệu quả.
+b2-014|Q|Who has the most experience on the team?|Ai trong nhóm có nhiều kinh nghiệm nhất?
+b2-015|A|Of course. I'll get back to you today.|Dĩ nhiên. Hôm nay tôi sẽ trả lời bạn.
+b2-016|Q|Is the meeting still on Thursday?|Cuộc họp vẫn vào thứ Năm chứ?
+b2-017|Q|What's the most important thing for your company?|Điều gì quan trọng nhất với công ty bạn?
+b2-018|Q|What's your role at the hotel?|Vai trò của bạn ở khách sạn là gì?
+b2-019|T|I've been waiting for my room for over an hour.|Tôi đã chờ phòng hơn một tiếng rồi.
+b2-020|T|The air conditioner was broken all night.|Máy lạnh hỏng cả đêm.
+b2-021|Q|Do you have any rooms on the twentieth?|Ngày hai mươi còn phòng nào không?
+b2-022|A|Yes, please. Our flight leaves at nine.|Vâng, chuyến bay của chúng tôi cất cánh lúc chín giờ.
+b2-023|Q|Where do your ingredients come from?|Nguyên liệu của nhà hàng lấy từ đâu?
+b2-024|Q|Can we still order food at half past ten?|Mười giờ rưỡi chúng tôi còn gọi món được không?
+b2-025|A|Thank you, I will.|Cảm ơn, tôi sẽ làm vậy.
+b2-026|T|I've written a review of my stay.|Tôi đã viết đánh giá về kỳ lưu trú.
+b2-027|Q|How has social media changed our lives?|Mạng xã hội đã thay đổi cuộc sống chúng ta thế nào?
+b2-028|Q|Do you think working from home is a good idea?|Bạn nghĩ làm việc ở nhà có phải ý hay không?
+b2-029|T|I've decided to quit my job and travel.|Tôi đã quyết định nghỉ việc để đi du lịch.
+b2-030|Q|Is it worth paying for an expensive school?|Có đáng trả tiền cho một trường đắt đỏ không?
+b2-031|Q|What are people in big cities like?|Người ở thành phố lớn là người thế nào?
+b2-032|Q|Why is tourism so important here?|Tại sao du lịch quan trọng ở đây?
+b2-033|Q|How can I become more confident?|Làm sao để tôi tự tin hơn?
+b2-034|Q|Which option do you think is better?|Bạn nghĩ lựa chọn nào tốt hơn?
+b2-035|Q|How do you like living alone now?|Giờ bạn thấy sống một mình thế nào?
+b2-036|Q|How did you feel after you lost the competition?|Bạn cảm thấy thế nào sau khi thua cuộc thi?
+b2-037|Q|How do you feel before an interview?|Bạn cảm thấy thế nào trước buổi phỏng vấn?
+b2-038|Q|Do you regret moving to Da Nang?|Bạn có hối hận vì chuyển đến Đà Nẵng không?
+b2-039|Q|How do you find time to exercise?|Làm sao bạn có thời gian tập thể dục?
+b2-040|Q|How long did you wait for the bus?|Bạn đợi xe buýt bao lâu?
+b2-041|Q|What's your new manager like?|Quản lý mới của bạn là người thế nào?
+b2-042|Q|You look exhausted. What are you going to do?|Trông bạn kiệt sức. Bạn định làm gì?
+b2-043|Q|Did you see the start of the show?|Bạn có xem phần mở đầu chương trình không?
+b2-044|T|Yesterday was my birthday.|Hôm qua là sinh nhật tôi.
+b2-045|Q|What is your sister like?|Chị của bạn là người thế nào?
+b2-046|Q|Was the test difficult?|Bài kiểm tra có khó không?
+b2-047|Q|When will you finish the course?|Khi nào bạn học xong khoá học?
+b2-048|T|He looks rude, so he must be a bad person.|Trông anh ta thô lỗ, chắc là người xấu.
+b2-049|T|We only have two days left in Hoi An.|Chúng ta chỉ còn hai ngày ở Hội An.
+b2-050|T|What if the flight is cancelled tomorrow?|Lỡ mai chuyến bay bị huỷ thì sao?
+b2-051|T|Trust me, this is the best restaurant in town.|Tin tôi đi, đây là nhà hàng ngon nhất phố.
+b2-052|T|I think we need more time to plan this.|Tôi nghĩ chúng ta cần thêm thời gian để lên kế hoạch.
+b2-053|T|I still think my idea is better.|Tôi vẫn nghĩ ý của tôi hay hơn.
+b2-054|Q|When is the deadline for the report?|Hạn nộp báo cáo là khi nào?
+b2-055|T|It's already midnight!|Đã nửa đêm rồi đấy!
+b2-056|T|We should ask the customers what they want first.|Chúng ta nên hỏi khách muốn gì trước đã.
+b2-057|Q|Did you remember to call the hotel?|Bạn có nhớ gọi cho khách sạn không?
+b2-058|A|Don't worry, I won't say a word.|Đừng lo, tôi sẽ không nói với ai.
+b2-059|T|I told you not to buy that car.|Tôi đã bảo bạn đừng mua chiếc xe đó mà.
+b2-060|A|What is it? Is everything okay?|Chuyện gì vậy? Mọi thứ ổn chứ?
+b2-061|Q|Why do you want to change jobs?|Sao bạn muốn đổi việc?
+b2-062|Q|How did she deal with the angry customer?|Cô ấy xử lý khách đang giận thế nào?
+b2-063|Q|Why is everyone working so late?|Sao mọi người làm muộn vậy?
+b2-064|Q|What are your goals for next year?|Mục tiêu năm sau của bạn là gì?
+b2-065|Q|Has anything changed at work recently?|Gần đây công việc có gì thay đổi không?
+b2-066|Q|What's the most important skill in a hotel?|Kỹ năng nào quan trọng nhất ở khách sạn?
+b2-067|Q|How did you get the job?|Bạn có được công việc đó bằng cách nào?
+b2-068|Q|What advice would you give to young workers?|Bạn có lời khuyên gì cho người trẻ đi làm?
+b2-069|T|You booked a single room, but I asked for a double.|Các bạn đặt phòng đơn, nhưng tôi yêu cầu phòng đôi.
+b2-070|T|This is the second time my order has been wrong.|Đây là lần thứ hai món tôi gọi bị sai.
+b2-071|A|Not at all. I'll wait there.|Không sao. Tôi sẽ đợi ở đó.
+b2-072|Q|I'm on a low-salt diet. Can I still order this?|Tôi đang ăn nhạt. Tôi vẫn gọi món này được chứ?
+b2-073|T|It's my wife's birthday tonight.|Tối nay là sinh nhật vợ tôi.
+b2-074|Q|What happened to my complaint?|Khiếu nại của tôi thế nào rồi?
+b2-075|Q|What time do we have to leave the room?|Mấy giờ chúng tôi phải rời phòng?
+b2-076|Q|Is the coffee in the lounge free?|Cà phê ở phòng chờ có miễn phí không?
+b2-077|Q|Do young people prefer to buy or rent a house?|Người trẻ thích mua hay thuê nhà hơn?
+b2-078|Q|How has technology changed our lives?|Công nghệ đã thay đổi cuộc sống chúng ta thế nào?
+b2-079|Q|Should we give him another chance?|Chúng ta có nên cho anh ấy thêm một cơ hội không?
+b2-080|Q|Why is everything so expensive these days?|Sao dạo này cái gì cũng đắt vậy?
+b2-081|Q|What's the biggest environmental problem today?|Vấn đề môi trường lớn nhất hiện nay là gì?
+b2-082|Q|Do many people work from home now?|Bây giờ nhiều người làm việc ở nhà không?
+b2-083|Q|Why should I learn a foreign language?|Tại sao tôi nên học ngoại ngữ?
+b2-084|Q|Is tourism good for the environment?|Du lịch có tốt cho môi trường không?
+b2-085|Q|How is your new schedule going?|Lịch làm việc mới của bạn thế nào rồi?
+b2-086|T|It's December already!|Đã tháng Mười Hai rồi!
+b2-087|Q|How do you feel on this holiday?|Bạn thấy kỳ nghỉ này thế nào?
+b2-088|T|I'm glad I could help you with the move.|Tôi mừng vì đã giúp được bạn chuyển nhà.
+b2-089|Q|Have you called your parents this week?|Tuần này bạn gọi cho bố mẹ chưa?
+b2-090|T|I'm so stressed. I don't know what to do.|Tôi căng thẳng quá. Tôi không biết phải làm gì.
+b2-091|Q|Are you going to take the exam again?|Bạn sẽ thi lại chứ?
+b2-092|T|I failed my driving test again.|Tôi lại trượt kỳ thi lái xe.
+b2-093|T|I'm always happy to help you.|Tôi luôn sẵn lòng giúp bạn.
+b2-094|Q|Did you have a quiet evening?|Tối qua bạn có được yên tĩnh không?
+b2-095|Q|How do you feel about waiting for the results?|Bạn thấy chờ kết quả thế nào?
+b2-096|T|He took my money and disappeared.|Anh ta lấy tiền của tôi rồi biến mất.
+b2-097|Q|Is it hard to learn to swim?|Học bơi có khó không?
+b2-098|Q|Did you know Lan was so shy?|Bạn có biết Lan nhút nhát vậy không?
+b2-099|T|You just need to be patient.|Bạn chỉ cần kiên nhẫn thôi.
+b2-100|T|I lost my job, but now I have time to study.|Tôi mất việc, nhưng giờ tôi có thời gian để học.
