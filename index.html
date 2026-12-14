@@ -462,7 +462,7 @@ function next(){
  $('ans').placeholder=sp_?'Câu bạn nói sẽ hiện ở đây…':'Gõ câu tiếng Anh ở đây…';$('ans-lbl').textContent=sp_?'Câu bạn đọc':'Viết câu tiếng Anh';
  if(!sp_&&matchMedia('(pointer:fine)').matches)a.focus();
 }
-let QA=null;fetch('qa.json').then(r=>r.ok?r.json():null).then(j=>{QA=j;if(cur)qaShow(cur.x)}).catch(()=>{});
+let QA=null;fetch('qa.json?v=700',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{QA=j;if(cur)qaShow(cur.x)}).catch(()=>{});
 function qaShow(x){const q=QA&&QA[x.id],b=$('q-btn');b.classList.toggle('hide',!q);$('q-box').classList.add('hide');b.setAttribute('aria-expanded','false');if(!q)return;b.textContent='❓ '+q[0];$('q-lab').textContent=q[0]+' đi cùng câu này';$('q-en').textContent=q[1];$('q-vi').textContent=q[2]}
 $('q-btn').onclick=()=>{const bx=$('q-box'),o=bx.classList.toggle('hide');$('q-btn').setAttribute('aria-expanded',String(!o))};
 $('q-play').onclick=()=>{if(!cur)return;stopAudio();audio=new Audio(`audio/${cur.x.id}-q.mp3`);audio.dataset.id='q';audio.play().catch(()=>{})};
