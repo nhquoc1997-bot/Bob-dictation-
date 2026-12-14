@@ -81,6 +81,7 @@ h1{font-size:clamp(28px,6vw,40px)}h2{font-size:20px}
 .prog i{display:block;height:100%;background:var(--red);transition:width .3s}
 .back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 12px 4px 6px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--tim);font-weight:500;font-size:15px;flex:none}
 .meta{align-items:center;display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:6px}
+.qbtn{margin:-6px 0 12px;font-size:15px}.qbox{border-left:4px solid var(--tim);background:color-mix(in srgb,var(--tim) 7%,var(--paper));border-radius:0 12px 12px 0;padding:10px 12px;margin:-4px 0 14px}.qen{font-size:20px;font-weight:600;margin:2px 0}.qbox .btn{margin-top:8px}
 .vi{font-size:clamp(23px,5.4vw,34px);line-height:1.28;font-weight:500;margin:6px 0 14px;text-wrap:balance}
 .hint{font-family:'Patrick Hand',cursive;font-size:22px;color:var(--soft);letter-spacing:.06em;margin:-4px 0 8px;word-spacing:.3em}
 .answer{width:100%;border:0;border-bottom:2px dashed var(--grid2);background:transparent;font-family:'Patrick Hand',cursive;font-size:clamp(24px,5.6vw,30px);line-height:1.3;color:var(--tim);padding:6px 2px;resize:none;min-height:56px;outline:none}
@@ -203,6 +204,8 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
   <div class="meta"><button class="back" data-back aria-label="Quay lại trang chính"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Quay lại</button><span id="p-count"></span><div class="prog" aria-hidden="true"><i id="p-bar"></i></div><span id="p-topic"></span></div>
   <section class="sheet">
    <div class="vi" id="vi" lang="vi"></div>
+   <button class="btn qbtn hide" id="q-btn" aria-expanded="false">❓ Câu hỏi</button>
+   <div class="qbox hide" id="q-box"><div class="small muted" id="q-lab"></div><div class="qen" id="q-en" lang="en"></div><div class="small muted" id="q-vi" lang="vi"></div><button class="btn" id="q-play">🔊 Nghe</button></div>
    <div class="hint hide" id="hint" lang="en"></div>
    <div class="shadow hide" id="shadow">
     <button class="micbig" id="shadow-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="shadow-t">Shadowing</span></button>
@@ -439,7 +442,7 @@ function next(){
  if(qi>=Q.length){summary();return}
  const x=Q[qi];cur={x,state:'try',listened:false,hint:0,wrong:0,plays:0};
  const it_=lvItems(x.level);$('p-count').textContent=`Câu số ${it_.indexOf(x)+1}/${it_.length} · bài ${qi+1}/${Q.length}`;$('p-bar').style.width=`${qi/Q.length*100}%`;$('p-topic').textContent=`${LV[x.level][0]} · ${x.topic}`;
- $('vi').textContent=x.vi;$('hint').classList.add('hide');$('fb').innerHTML='';
+ $('vi').textContent=x.vi;qaShow(x);$('hint').classList.add('hide');$('fb').innerHTML='';
  const a=$('ans');a.value='';a.readOnly=false;fit();$('kbwarn').classList.add('hide');
   $('listen-t').textContent='Nghe';$('hint-btn').disabled=false;$('hint-btn').classList.remove('hide');$('reveal').classList.add('hide');
  $('check').textContent='Kiểm tra';
@@ -450,6 +453,10 @@ function next(){
  $('ans').placeholder=sp_?'Câu bạn nói sẽ hiện ở đây…':'Gõ câu tiếng Anh ở đây…';$('ans-lbl').textContent=sp_?'Câu bạn đọc':'Viết câu tiếng Anh';
  if(!sp_&&matchMedia('(pointer:fine)').matches)a.focus();
 }
+let QA=null;fetch('qa.json').then(r=>r.ok?r.json():null).then(j=>{QA=j;if(cur)qaShow(cur.x)}).catch(()=>{});
+function qaShow(x){const q=QA&&QA[x.id],b=$('q-btn');b.classList.toggle('hide',!q);$('q-box').classList.add('hide');b.setAttribute('aria-expanded','false');if(!q)return;b.textContent='❓ '+q[0];$('q-lab').textContent=q[0]+' đi cùng câu này';$('q-en').textContent=q[1];$('q-vi').textContent=q[2]}
+$('q-btn').onclick=()=>{const bx=$('q-box'),o=bx.classList.toggle('hide');$('q-btn').setAttribute('aria-expanded',String(!o))};
+$('q-play').onclick=()=>{if(!cur)return;stopAudio();audio=new Audio(`audio/${cur.x.id}-q.mp3`);audio.dataset.id='q';audio.play().catch(()=>{})};
 function hintText(){
  const ws=words(cur.x.en);
  return cur.hint===1?ws.map(w=>w.replace(/[a-z0-9]/gi,'_')).join(' '):ws.map(w=>w.replace(/([a-z0-9])([a-z0-9']*)/gi,(m,a,b)=>a+b.replace(/[a-z0-9]/gi,'_'))).join(' ');
