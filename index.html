@@ -178,7 +178,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
     <div class="row" style="justify-content:space-between;gap:8px"><b id="sv-title">⭐ Mẫu câu đã lưu</b><button class="btn main" id="sv-learn">Học câu đã lưu</button></div>
     <details id="sv-det" style="margin-top:6px"><summary class="small">Xem danh sách</summary><div id="sv-list"></div></details>
    </div>
-   <div id="pk-card" class="hide xcard"><div class="row" style="justify-content:space-between;gap:8px"><b>📋 Tự chọn câu cũ để ôn</b><button class="btn main" id="pk-open">Chọn câu</button></div><p class="small muted" id="pk-sub" style="margin:4px 0 0"></p></div>
+   <div id="pk-card" class="hide xcard"><div class="row" style="justify-content:space-between;gap:8px"><b>📋 Tự chọn câu để học</b><button class="btn main" id="pk-open">Chọn câu</button></div><p class="small muted" id="pk-sub" style="margin:4px 0 0"></p></div>
    <div id="wd-card" class="hide xcard"><div class="row" style="justify-content:space-between;gap:8px"><b id="wd-title">🧠 Từ bạn hay sai</b><button class="btn main" id="wd-go">Ôn thẻ từ</button></div><p class="small muted" id="wd-sub" style="margin:4px 0 0"></p></div>
    <details id="rk-card" class="xcard"><summary><b>🏆 Bảng xếp hạng lớp tuần này</b></summary><div id="rk-body" class="small muted" style="margin-top:8px">Đang tải…</div></details>
    <h2 style="margin-top:14px">Chọn cấp độ</h2><p class="small muted" style="margin:2px 0 0">Chạm vào một cấp là vào học ngay.</p>
@@ -255,6 +255,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
   <section class="sheet">
    <p class="small muted" style="margin:0 0 6px">Cấp độ</p><div class="chips" id="pk-lv"></div>
    <p class="small muted" style="margin:10px 0 6px">Lọc câu</p><div class="chips" id="pk-f"></div>
+   <p class="small muted" style="margin:10px 0 6px">Chọn nhanh theo nhóm</p><div class="chips" id="pk-rg"></div>
    <div class="row" style="justify-content:space-between;margin:10px 0 4px"><label class="small"><input type="checkbox" id="pk-all"> Chọn tất cả</label><span class="small muted" id="pk-cnt"></span></div>
    <div id="pk-list"></div>
   </section>
@@ -475,20 +476,21 @@ async function loadRank(){const b=$('rk-body');
 /* ---- tự chọn câu cũ để ôn ---- */
 const learned=()=>D.filter(x=>S.cards[x.id]);
 let PK={lv:null,f:'all',sel:new Set()};
-const PKF=[['all','Tất cả đã học'],['weak','Câu còn yếu'],['due','Đến hạn ôn'],['today','Học hôm nay'],['yday','Hôm qua'],['week','7 ngày qua'],['saved','Đã lưu ⭐']];
-function pkHome(){const n=learned().length;$('pk-card').classList.toggle('hide',!n);if(n)$('pk-sub').textContent=`Bạn đã học ${n} câu. Chọn đúng những câu muốn ôn lại.`}
-function pkMatch(x){const c=S.cards[x.id],f=PK.f,dt=c.t?new Date(c.t).toLocaleDateString('en-CA'):'';
- if(PK.lv&&x.level!==PK.lv)return false;
+const PKF=[['all','Tất cả câu'],['learned','Đã học'],['new','Chưa học'],['weak','Câu còn yếu'],['due','Đến hạn ôn'],['today','Học hôm nay'],['yday','Hôm qua'],['week','7 ngày qua'],['saved','Đã lưu ⭐']];
+function pkHome(){const n=learned().length;$('pk-card').classList.remove('hide');$('pk-sub').textContent=n?`Đã học ${n} câu. Chọn bất kỳ câu nào để học lại, kể cả từ câu 1.`:'Chọn bất kỳ câu nào để học, theo số thứ tự câu.'}
+function pkMatch(x){const f=PK.f;if(PK.lv&&x.level!==PK.lv)return false;if(f==='all')return true;if(f==='new')return!S.cards[x.id];const c=S.cards[x.id];if(!c)return false;const dt=c.t?new Date(c.t).toLocaleDateString('en-CA'):'';
  if(f==='weak')return(c.b||0)<3||(c.w||0)>0&&c.last<3;if(f==='due')return c.due<=day();if(f==='today')return dt===day();if(f==='yday')return dt===day(-1);if(f==='week')return dt>=day(-6);if(f==='saved')return isSaved(x.id);return true}
-function pkRender(){const lvs=[...new Set(learned().map(x=>x.level))];
+function pkRender(){const lvs=Object.keys(LV);
  $('pk-lv').innerHTML=[`<button class="chip" data-lv="" aria-pressed="${!PK.lv}">Tất cả</button>`,...Object.keys(LV).filter(l=>lvs.includes(l)).map(l=>`<button class="chip" data-lv="${l}" aria-pressed="${PK.lv===l}">${LV[l][0]}</button>`)].join('');
  $('pk-f').innerHTML=PKF.map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${PK.f===k}">${t}</button>`).join('');
- const L=learned().filter(pkMatch).sort((a,b)=>(S.cards[b.id].t||0)-(S.cards[a.id].t||0));PK.shown=L;
- $('pk-list').innerHTML=L.length?L.map(x=>{const c=S.cards[x.id],it=lvItems(x.level);const tg=c.due<=day()?'<span class="tag d">đến hạn</span>':'';const tw=(c.b||0)<3?'<span class="tag w">còn yếu</span>':(c.b>=4?'<span class="tag g">thuộc</span>':'');
+ const byNum=['all','learned','new','weak','due','saved'].includes(PK.f),ord=Object.keys(LV);const L=D.filter(pkMatch).sort((a,b)=>byNum?(ord.indexOf(a.level)-ord.indexOf(b.level)||lvItems(a.level).indexOf(a)-lvItems(b.level).indexOf(b)):((S.cards[b.id].t||0)-(S.cards[a.id].t||0)));PK.shown=L;
+ const rn=PK.lv?lvItems(PK.lv).length:0;$('pk-rg').innerHTML=rn?Array.from({length:Math.ceil(rn/20)},(_,k)=>`<button class="chip" data-rg="${k}">Câu ${k*20+1}–${Math.min(rn,k*20+20)}</button>`).join(''):'<span class="small muted">Chọn một cấp độ để chọn nhanh theo nhóm câu.</span>';
+ $('pk-list').innerHTML=L.length?L.map(x=>{const c=S.cards[x.id]||{b:-1,due:'9999'},it=lvItems(x.level);const tg=c.due<=day()?'<span class="tag d">đến hạn</span>':'';const tw=c.b<0?'<span class="tag" style="background:#eef">chưa học</span>':(c.b||0)<3?'<span class="tag w">còn yếu</span>':(c.b>=4?'<span class="tag g">thuộc</span>':'');
   return`<label class="pki"><input type="checkbox" data-id="${x.id}" ${PK.sel.has(x.id)?'checked':''}><div><div class="en" lang="en">${esc(x.en)}</div><div class="small muted">${esc(x.vi)}</div><div class="small muted">${LV[x.level][0]} · câu ${it.indexOf(x)+1}${tw}${tg}</div></div></label>`}).join(''):'<p class="small muted" style="padding:12px 0">Không có câu nào khớp bộ lọc này.</p>';
  pkCount()}
-function pkCount(){const n=PK.sel.size,v=(PK.shown||[]).length;$('pk-go').disabled=!n;$('pk-go').textContent=n?`Ôn ${n} câu đã chọn`:'Chọn câu để ôn';$('pk-cnt').textContent=`${v} câu`;$('pk-n').textContent=n?`Đã chọn ${n}`:'';$('pk-all').checked=v>0&&(PK.shown||[]).every(x=>PK.sel.has(x.id))}
-$('pk-open').onclick=()=>{PK={lv:null,f:'all',sel:new Set()};history.pushState({v:'pick'},'','#chon-cau');show('pick');pkRender()};
+function pkCount(){const n=PK.sel.size,v=(PK.shown||[]).length;$('pk-go').disabled=!n;$('pk-go').textContent=n?`Học ${n} câu đã chọn`:"Chọn câu để học";$('pk-cnt').textContent=`${v} câu`;$('pk-n').textContent=n?`Đã chọn ${n}`:'';$('pk-all').checked=v>0&&(PK.shown||[]).every(x=>PK.sel.has(x.id))}
+$('pk-rg').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(!b||!PK.lv)return;const k=+b.dataset.rg;PK.sel=new Set(lvItems(PK.lv).slice(k*20,k*20+20).map(x=>x.id));PK.f='all';pkRender()});
+$('pk-open').onclick=()=>{PK={lv:S.level,f:'all',sel:new Set()};history.pushState({v:'pick'},'','#chon-cau');show('pick');pkRender()};
 $('pk-lv').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;PK.lv=b.dataset.lv||null;pkRender()});
 $('pk-f').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;PK.f=b.dataset.f;pkRender()});
 $('pk-list').addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return;e.target.checked?PK.sel.add(i):PK.sel.delete(i);pkCount()});
