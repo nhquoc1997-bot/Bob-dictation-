@@ -25,7 +25,10 @@ function merge(a, b) {
   for (const [d, n] of Object.entries(b.time || {})) if (/^\d{4}-\d\d-\d\d$/.test(d)) time[d] = Math.max(time[d] || 0, Math.min(86400, n | 0));
   const saved = Object.assign({}, a.saved);
   for (const [k, t] of Object.entries(b.saved || {})) if (/^[a-z0-9]+-\d{3}$/.test(k) && Math.abs(+t || 0) > Math.abs(saved[k] || 0)) saved[k] = +t;
-  return Object.assign({}, a, b, { cards, days, time, saved });
+  const words = Object.assign({}, a.words);
+  for (const [k, w] of Object.entries(b.words || {})) if (w && typeof w === 'object' && k.length < 40 && (!words[k] || (w.t || 0) > (words[k].t || 0))) words[k] = w;
+  const badges = Object.assign({}, b.badges, a.badges);
+  return Object.assign({}, a, b, { cards, days, time, saved, words, badges });
 }
 function body(req) {
   if (req.body && typeof req.body === 'object') return req.body;
