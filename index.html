@@ -286,8 +286,8 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
 <script>
 {
 const $=s=>document.getElementById(s);
-const LV={A1:['A1','Mới bắt đầu'],A2:['A2','Sơ cấp'],B1:['B1','Trung cấp'],B2:['B2','Trung cao cấp'],T7:['700+','TOEIC 700+, câu dài công sở'],LT:['Lễ tân','Tình huống lễ tân khách sạn'],PV:['Phục vụ','Tình huống phục vụ nhà hàng']};
-const SPEC={LT:1,PV:1};
+const LV={A1:['A1','Mới bắt đầu'],A2:['A2','Sơ cấp'],B1:['B1','Trung cấp'],B2:['B2','Trung cao cấp'],T7:['700+','TOEIC 700+, câu dài công sở'],LT:['Lễ tân','Tình huống lễ tân khách sạn'],PV:['Phục vụ','Tình huống phục vụ nhà hàng'],SP:['Spa','Tình huống spa, massage']};
+const SPEC={LT:1,PV:1,SP:1};
 const IV=[1,1,3,7,14,30];
 const KEY='bobdict:v1';
 let D=[],byId={},S;
@@ -415,7 +415,7 @@ function home(){
  if(showForm&&!$('name').value)$('name').value=S.name||'';
  $('acct-line').classList.toggle('hide',showForm);
  $('acct-line').innerHTML=S.acct?`Đã đăng nhập: <b>${esc(S.acct.name)}</b>${S.acct.cls?` · lớp ${esc(S.acct.cls)}`:''}. <button class="linkbtn" type="button" id="logout">Đăng xuất</button>`:`Đang học không đăng nhập, tiến độ chỉ lưu trên máy này. <button class="linkbtn" type="button" id="login-again">Đăng nhập để lưu lên mạng</button>`;
- $('levels').innerHTML=Object.keys(LV).map(l=>{const s=stats(l);return`${l==='LT'?'<p class="lvhead">Chuyên ngành nhà hàng – khách sạn</p>':''}<button class="lv${l==='T7'?' wide':''}${SPEC[l]?' spec':''}" data-l="${l}" aria-pressed="${S.level===l}"><span class="code">${LV[l][0]}</span><span class="nm">${LV[l][1]}</span><div class="bar"><i style="width:${s.seen/s.all*100}%"></i></div><div class="small muted">Đã học ${s.seen}/${s.all}${s.due?` · ${s.due} câu cần ôn`:''}</div><div class="go">${lvAction(l).t} ▶</div></button>`}).join('');
+ $('levels').innerHTML=Object.keys(LV).map(l=>{const s=stats(l);return`${l==='LT'?'<p class="lvhead">Chuyên ngành nhà hàng – khách sạn – spa</p>':''}<button class="lv${l==='T7'||l==='SP'?' wide':''}${SPEC[l]?' spec':''}" data-l="${l}" aria-pressed="${S.level===l}"><span class="code">${LV[l][0]}</span><span class="nm">${LV[l][1]}</span><div class="bar"><i style="width:${s.seen/s.all*100}%"></i></div><div class="small muted">Đã học ${s.seen}/${s.all}${s.due?` · ${s.due} câu cần ôn`:''}</div><div class="go">${lvAction(l).t} ▶</div></button>`}).join('');
  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
  $('mode-note').textContent=S.mode==='speak'?(SR?'Bấm Shadowing: máy đọc câu mẫu, rồi tự bật micro. Bạn đọc hết câu rồi bấm Xong, máy mới chấm.':'Trình duyệt này chưa nghe được giọng nói. Hãy mở trang bằng Chrome hoặc Safari.'):'Gõ câu tiếng Anh bằng bàn phím. Bạn vẫn có thể bấm Nói bất cứ lúc nào.';
  document.querySelectorAll('#goal button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.goal));
@@ -697,7 +697,7 @@ setInterval(()=>{if($('practice').classList.contains('hide')||document.visibilit
  const t=day();S.time=S.time||{};S.time[t]=(S.time[t]||0)+5;if(++tick%6===0){save();syncSoon()}},5000);
 window.__cmp=compare;
 head();
-{const c=(new URLSearchParams(location.search).get('cap')||'').toLowerCase(),m={'le-tan':'LT','letan':'LT','phuc-vu':'PV','phucvu':'PV','toeic':'T7',a1:'A1',a2:'A2',b1:'B1',b2:'B2'}[c];if(m){S.level=m;save()}}
+{const c=(new URLSearchParams(location.search).get('cap')||'').toLowerCase(),m={'le-tan':'LT','letan':'LT','phuc-vu':'PV','phucvu':'PV','spa':'SP','massage':'SP','toeic':'T7',a1:'A1',a2:'A2',b1:'B1',b2:'B2'}[c];if(m){S.level=m;save()}}
 fetch('sentences.json').then(r=>r.json()).then(j=>{D=j;for(const x of D)byId[x.id]=x;home();if(S.acct)syncNow().then(()=>{if(!$('home').classList.contains('hide'))home()})}).catch(()=>{$('plan').textContent='Không tải được danh sách câu. Hãy tải lại trang.'});
 }
 </script>

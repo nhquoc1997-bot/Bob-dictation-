@@ -129,7 +129,7 @@ ul.sl .v{font-size:13px;color:var(--soft)}
 {
 const $=s=>document.getElementById(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LV=[['A1','A1'],['A2','A2'],['B1','B1'],['B2','B2'],['T7','700+'],['LT','Lễ tân'],['PV','Phục vụ']];
+const LV=[['A1','A1'],['A2','A2'],['B1','B1'],['B2','B2'],['T7','700+'],['LT','Lễ tân'],['PV','Phục vụ'],['SP','Spa']];
 const MODE={type:'Gõ phím',speak:'Nói (shadowing)'};
 let D=[],byId={},total={},ST=[],open=null,pass='',tname='';
 try{pass=sessionStorage.getItem('bd-pass')||'';tname=sessionStorage.getItem('bd-name')||''}catch(e){}
