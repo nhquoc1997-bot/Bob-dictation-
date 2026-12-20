@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bob Dictation</title>
+<meta name="description" content="Luyện nghe chép chính tả tiếng Anh miễn phí: 800 câu từ A1 đến B2, TOEIC, lễ tân, phục vụ, spa. Thiết kế bởi thầy Bob.">
+<meta property="og:title" content="Bob Dictation · Luyện tiếng Anh miễn phí cùng thầy Bob">
+<meta property="og:description" content="Nhìn câu tiếng Việt, nghe và chép lại bằng tiếng Anh. 800 câu giao tiếp, nhà hàng, khách sạn, spa. Miễn phí 100%.">
+<meta property="og:image" content="https://bob-dictation.vercel.app/img/thay-bob.jpg">
+<meta property="og:url" content="https://bob-dictation.vercel.app/">
+<link rel="apple-touch-icon" href="img/thay-bob.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Itim&display=swap" rel="stylesheet">
@@ -222,7 +228,7 @@ body.wide .wrap{max-width:1120px}
  .home2 .levels{grid-template-columns:1fr 1fr;gap:10px}.home2 .lv[data-l=T7]{grid-column:1/-1}.home2 .levels2{grid-template-columns:1fr}.home2 .lv{padding:14px}.home2 .lv .code{font-size:28px}
  .setbar{padding:18px}.setbtns{width:100%}.setbtns .btn{flex:1 1 140px}.home2 .seg button{padding:0 14px}.panel{margin-top:-24px}}
 
-.brandrow{display:flex;align-items:center;gap:10px}.logo{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:#4a2fa0;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 0 0 3px #ece9fb;transition:transform .2s}.logo:hover{transform:scale(1.06)}.logo-b{font-family:'Itim',cursive;font-size:26px;line-height:1}.logo-f{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.brandrow{display:flex;align-items:center;gap:10px}.logo{background-size:cover;background-position:center;position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:#4a2fa0;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 0 0 3px #ece9fb;transition:transform .2s}.logo:hover{transform:scale(1.06)}.logo-b{font-family:'Itim',cursive;font-size:26px;line-height:1}.logo-f{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
 .byline{display:block;font-size:12px;color:var(--soft);text-decoration:none;margin-top:2px}.byline:hover{color:#1877f2;text-decoration:underline}
 a.ava{text-decoration:none}a#hero-fb{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
 body{padding-bottom:64px}body:not(.wide) .fab{display:none}
@@ -640,7 +646,7 @@ const BRAND={
  messenger:'https://m.me/bobnguyen97',  // link nhắn tin, ví dụ https://m.me/ten.cua.thay
  zalo:'',       // ví dụ https://zalo.me/0905xxxxxx
  tiktok:'',     // ví dụ https://www.tiktok.com/@ten.cua.thay
- photo:''       // link ảnh đại diện (để trống thì hiện chữ B)
+ photo:'img/thay-bob.jpg'       // link ảnh đại diện (để trống thì hiện chữ B)
 };
 const FBI='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.2V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg>';
 function brandBtns(small){const b=[];const msg=BRAND.messenger||BRAND.facebook;
@@ -650,7 +656,7 @@ function brandBtns(small){const b=[];const msg=BRAND.messenger||BRAND.facebook;
  if(BRAND.tiktok&&!small)b.push(`<a class="sbtn s-tt" data-bk="tt" href="${BRAND.tiktok}" target="_blank" rel="noopener">TikTok</a>`);
  return b.join('')}
 function brandInit(){$('ab-btns').innerHTML=brandBtns(false);$('s-cta-btns').innerHTML=brandBtns(true);$('s-cta').classList.toggle('hide',!BRAND.facebook);
- if(BRAND.photo){for(const a of document.querySelectorAll('.ava')){a.style.backgroundImage=`url("${BRAND.photo}")`;a.textContent=''}}
+ if(BRAND.photo){for(const a of document.querySelectorAll('.ava')){a.style.backgroundImage=`url("${BRAND.photo}")`;a.textContent=''}const lg=$('logo');lg.style.backgroundImage='url("img/thay-bob-sm.jpg")';lg.querySelector('.logo-b').textContent=''}
  const m=BRAND.messenger||BRAND.facebook;const f=$('fab');if(m){f.href=m;f.classList.remove('hide')}
  if(BRAND.facebook){const l=$('ft-link');l.href=BRAND.facebook;l.target='_blank';l.rel='noopener'}}
 brandInit();
