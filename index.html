@@ -222,6 +222,11 @@ body.wide .wrap{max-width:1120px}
  .home2 .levels{grid-template-columns:1fr 1fr;gap:10px}.home2 .lv[data-l=T7]{grid-column:1/-1}.home2 .levels2{grid-template-columns:1fr}.home2 .lv{padding:14px}.home2 .lv .code{font-size:28px}
  .setbar{padding:18px}.setbtns{width:100%}.setbtns .btn{flex:1 1 140px}.home2 .seg button{padding:0 14px}.panel{margin-top:-24px}}
 
+.brandrow{display:flex;align-items:center;gap:10px}.logo{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:#4a2fa0;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 0 0 3px #ece9fb;transition:transform .2s}.logo:hover{transform:scale(1.06)}.logo-b{font-family:'Itim',cursive;font-size:26px;line-height:1}.logo-f{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.byline{display:block;font-size:12px;color:var(--soft);text-decoration:none;margin-top:2px}.byline:hover{color:#1877f2;text-decoration:underline}
+a.ava{text-decoration:none}a#hero-fb{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+body{padding-bottom:64px}body:not(.wide) .fab{display:none}
+@media (max-width:600px){.top{flex-wrap:wrap;row-gap:6px}.logo{width:38px;height:38px}.logo-b{font-size:22px}.brandrow .brand{font-size:23px}.logo-f{width:17px;height:17px}}
 .about{display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:linear-gradient(135deg,#f6f4ff,#fff 60%);border:2px solid #dedbf3;border-radius:24px;padding:32px}
 .ava{flex:none;width:112px;height:112px;border-radius:50%;background:#4a2fa0;color:#fff;font-family:'Itim',cursive;font-size:56px;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center;box-shadow:0 0 0 6px #ece9fb}
 .ava.sm{width:52px;height:52px;font-size:26px;box-shadow:0 0 0 4px #ece9fb}
@@ -240,7 +245,7 @@ footer a{color:inherit}
 <body class="wide">
 <div class="wrap">
  <header class="top">
-  <button class="brand" id="home-btn" aria-label="Về trang chính">Bob <b>Dictation</b></button>
+  <div class="brandrow"><a class="logo" id="logo" href="https://www.facebook.com/bobnguyen97/" target="_blank" rel="noopener" data-bk="logo" title="Facebook của thầy Bob" aria-label="Facebook của thầy Bob"><span class="logo-b">B</span><span class="logo-f" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.2V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg></span></a><div><button class="brand" id="home-btn" aria-label="Về trang chính">Bob <b>Dictation</b></button><a class="byline" href="https://www.facebook.com/bobnguyen97/" target="_blank" rel="noopener" data-bk="logo">by thầy Bob</a></div></div>
   <div class="row" style="flex-wrap:nowrap;gap:6px"><span class="pill fire" id="streak" title="Chuỗi ngày học liên tiếp"></span><span class="pill" id="today"></span></div>
  </header>
 
@@ -308,7 +313,7 @@ footer a{color:inherit}
   </section>
 
   <section class="about" id="ve-thay-bob">
-   <div class="ava" id="ab-ava" aria-hidden="true">B</div>
+   <a class="ava" id="ab-ava" href="https://www.facebook.com/bobnguyen97/" target="_blank" rel="noopener" data-bk="ava" aria-label="Facebook của thầy Bob">B</a>
    <div class="ab-t">
     <p class="hello" style="margin:0">Người tạo ra web này</p>
     <h2 class="h2b" style="margin:2px 0 8px">Thầy Bob · Tiếng Anh giao tiếp</h2>
@@ -631,8 +636,8 @@ $('hero-go').onclick=()=>{const b=document.querySelector(`.lv[data-l="${S.level}
 function heroUI(){const old=Object.keys(S.days||{}).length>0;document.querySelector('#home h1').classList.toggle('hide',old);document.querySelector('#home .lead').classList.toggle('hide',old);$('nudge').classList.toggle('hide',!old);$('hero-btns').classList.toggle('hide',old);document.querySelector('.hero-r').classList.toggle('hide',old&&innerWidth<700)}
 /* ---- thương hiệu thầy Bob: điền link ở đây ---- */
 const BRAND={
- facebook:'',   // link trang Facebook cá nhân hoặc fanpage, ví dụ https://www.facebook.com/ten.cua.thay
- messenger:'',  // link nhắn tin, ví dụ https://m.me/ten.cua.thay
+ facebook:'https://www.facebook.com/bobnguyen97/',   // link trang Facebook cá nhân hoặc fanpage, ví dụ https://www.facebook.com/ten.cua.thay
+ messenger:'https://m.me/bobnguyen97',  // link nhắn tin, ví dụ https://m.me/ten.cua.thay
  zalo:'',       // ví dụ https://zalo.me/0905xxxxxx
  tiktok:'',     // ví dụ https://www.tiktok.com/@ten.cua.thay
  photo:''       // link ảnh đại diện (để trống thì hiện chữ B)
