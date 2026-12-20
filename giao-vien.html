@@ -35,7 +35,7 @@ h2{font-size:19px;margin:0 0 8px;font-weight:600}
 .btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
 input,select{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-size:16px;background:var(--paper)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
 .kpi{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
 .kpi .n{font-family:'Patrick Hand',cursive;font-size:clamp(32px,6vw,44px);line-height:1;color:var(--tim)}
 .kpi .l{font-size:14px;color:var(--soft)}
@@ -126,6 +126,7 @@ ul.sl .v{font-size:13px;color:var(--soft)}
  </main>
 </div>
 <script>
+let CLK={};
 {
 const $=s=>document.getElementById(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -164,7 +165,7 @@ async function load(){
   if(r.status===401){$('login').classList.remove('hide');$('app').classList.add('hide');$('login-msg').textContent=pass?'Sai tên giáo viên hoặc mật khẩu.':'';return}
   if(r.status===503){const j=await r.json().catch(()=>({}));$('login').classList.remove('hide');$('login-msg').textContent=j.error==='no_password'?'Trang giáo viên chưa có mật khẩu (TEACHER_PASSWORD).':'Chưa nối cơ sở dữ liệu Upstash cho dự án bob-dictation trên Vercel.';return}
   if(!r.ok)throw 0;
-  const j=await r.json();ST=j.students.map(s=>Object.assign(s,{_:stat(s)}));
+  const j=await r.json();CLK=j.clicks||{};ST=j.students.map(s=>Object.assign(s,{_:stat(s)}));
   try{sessionStorage.setItem('bd-pass',pass);sessionStorage.setItem('bd-name',tname)}catch(e){}
   $('login').classList.add('hide');$('app').classList.remove('hide');filters();render();
  }catch(e){$('login').classList.remove('hide');$('login-msg').textContent='Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.'}
@@ -176,7 +177,7 @@ function render(){
  let L=ST.filter(s=>(cf==='*'||(s.cls||'')===cf)&&(!q||s.name.toLowerCase().includes(q)));
  const by={recent:(a,b)=>b._.last-a._.last,count:(a,b)=>b._.seen-a._.seen,time:(a,b)=>b._.t7-a._.t7,name:(a,b)=>a.name.localeCompare(b.name,'vi'),idle:(a,b)=>a._.last-b._.last}[so];L.sort(by);
  const act=L.filter(s=>s._.today>0).length,wk=L.filter(s=>Date.now()-s._.last<7*864e5).length;
- $('kpis').innerHTML=[[L.length,'học viên'],[act,'học hôm nay'],[wk,'học trong 7 ngày'],[dur(L.reduce((a,s)=>a+s._.t7,0)),'cả lớp tập 7 ngày qua'],[fmt(L.reduce((a,s)=>a+s._.seen,0)),'câu đã học (tổng)']].map(([n,l])=>`<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+ $('kpis').innerHTML=[[L.length,'học viên'],[act,'học hôm nay'],[wk,'học trong 7 ngày'],[dur(L.reduce((a,s)=>a+s._.t7,0)),'cả lớp tập 7 ngày qua'],[fmt(L.reduce((a,s)=>a+s._.seen,0)),'câu đã học (tổng)'],[Object.values(CLK).reduce((a,n)=>a+n,0),'lượt bấm Facebook / nhắn tin thầy']].map(([n,l])=>`<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
  if(!L.length){$('rows').innerHTML=`<tr><td colspan="7" class="empty">${ST.length?'Không có học viên khớp bộ lọc.':'Chưa có học viên nào đăng nhập. Gửi link bob-dictation.vercel.app và nhắc học viên nhập họ tên, mã lớp và mã PIN.'}</td></tr>`;return}
  $('rows').innerHTML=L.map(s=>{const t=s._,idle=Date.now()-t.last;const dot=t.today?'on':idle>3*864e5?'warn':'';
   return`<tr class="st" data-id="${esc(s.id)}" tabindex="0" aria-expanded="${open===s.id}"><td class="c-name"><span class="nm">${esc(s.name)}</span> ${s.cls?`<span class="cls">${esc(s.cls)}</span>`:''}<div class="tag">Đang học ${esc(lvName(t.curLv))} · ${MODE[s.mode]||'Gõ phím'}${t.streak?` · chuỗi ${t.streak} ngày`:''}</div></td>

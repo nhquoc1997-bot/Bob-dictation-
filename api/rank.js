@@ -1,4 +1,4 @@
-// Class leaderboard for this week: POST {name, pin} -> students in the same class
+// Leaderboard for this week (all students): POST {name, pin} -> students in the same class
 const { kv, ready, idOf, norm, body } = require('./_kv');
 function weekDays() {
   const now = new Date(Date.now() + 7 * 3600e3); // Vietnam time
@@ -15,13 +15,11 @@ module.exports = async (req, res) => {
   try {
     const myId = idOf(name, pin); const raw = await kv(['GET', 'bd:u:' + myId]);
     if (!raw) return res.status(404).json({ error: 'not_found' });
-    const me = JSON.parse(raw); const cls = me.cls || '';
-    if (!cls) return res.status(200).json({ ok: true, cls: '' });
+    const cls = 'all';
     const ids = (await kv(['SMEMBERS', 'bd:ids'])) || []; const wk = weekDays(); const rows = [];
     for (let i = 0; i < ids.length; i += 100) {
       const part = ids.slice(i, i + 100); const vals = (await kv(['MGET', ...part.map(id => 'bd:u:' + id)])) || [];
       for (const v of vals) { if (!v) continue; let u; try { u = JSON.parse(v) } catch (e) { continue }
-        if ((u.cls || '') !== cls) continue;
         let sec = 0, n = 0; for (const d of wk) { sec += (u.time || {})[d] || 0; n += (u.days || {})[d] || 0 }
         rows.push({ id: u.id, name: u.name, min: Math.round(sec / 60), n }); }
     }

@@ -23,7 +23,8 @@ module.exports = async (req, res) => {
       const vals = (await kv(['MGET', ...part.map(id => 'bd:u:' + id)])) || [];
       for (const v of vals) if (v) { try { out.push(JSON.parse(v)) } catch (e) {} }
     }
-    res.status(200).json({ ok: true, students: out, now: Date.now() });
+    let clicks = {}; try { const h = (await kv(['HGETALL', 'bd:clicks'])) || []; for (let i = 0; i < h.length; i += 2) clicks[h[i]] = +h[i + 1]; } catch (e) {}
+    res.status(200).json({ ok: true, students: out, clicks, now: Date.now() });
   } catch (e) {
     res.status(500).json({ error: 'server', detail: String(e.message || e).slice(0, 200) });
   }
